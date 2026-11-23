@@ -1568,6 +1568,107 @@ a.cocktail-media {
   }
 }
 
+/* NUEVA PRESENTACIÓN (portada, debajo del hero) */
+.spotlight {
+  padding: 0 0 var(--spacing-md);
+}
+
+.spotlight-card {
+  display: grid;
+  grid-template-columns: 1fr;
+  background: var(--color-surface);
+  border: 1px solid var(--color-border-strong);
+  overflow: hidden;
+}
+
+/* Estudio crema como el resto de botellas. isolation acota el multiply al fondo del propio bloque. */
+.spotlight-media {
+  position: relative;
+  isolation: isolate;
+  width: 100%;
+  aspect-ratio: 4 / 5;
+  /* En móvil la botella ocupa casi toda la pantalla, pero deja asomar el texto. vh: respaldo sin soporte de svh. */
+  max-height: 72vh;
+  max-height: 72svh;
+  background: radial-gradient(ellipse at 50% 42%, #ffffff 0%, #f3ead8 62%, #d8c4a0 100%);
+}
+
+.spotlight-media img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  padding: 1.75rem 1rem 1rem;
+  filter: brightness(1.05);
+  mix-blend-mode: multiply;
+}
+
+.spotlight-badge {
+  position: absolute;
+  top: 1rem;
+  left: 1rem;
+  z-index: 1;
+  padding: 0.4rem 0.75rem;
+  background: #1a140c;
+  color: var(--expr);
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+}
+
+.spotlight-copy {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 1rem;
+  padding: 1.75rem 1.25rem 2rem;
+  border-top: 1px solid var(--color-border);
+}
+
+.spotlight .section-eyebrow {
+  color: var(--expr);
+}
+
+.spotlight .section-title .accent {
+  background-image: linear-gradient(135deg, #f7f1e8 0%, var(--expr) 100%);
+}
+
+.spotlight .hero-actions {
+  margin-top: 0.5rem;
+}
+
+/* Desde tablet, botella y texto lado a lado (mismo corte que las presentaciones de /herbal). */
+@media (min-width: 720px) {
+  .spotlight-card {
+    grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr);
+  }
+
+  /* Lado a lado la altura la marca el texto, con un mínimo para que la botella luzca. */
+  .spotlight-media {
+    aspect-ratio: auto;
+    max-height: none;
+    min-height: 30rem;
+  }
+
+  .spotlight-media img {
+    padding: 2rem 1.5rem 1.5rem;
+  }
+
+  .spotlight-copy {
+    padding: 2rem 1.75rem;
+    border-top: none;
+    border-left: 1px solid var(--color-border);
+  }
+}
+
+@media (min-width: 1100px) {
+  .spotlight-copy {
+    padding: 3rem 3.5rem;
+  }
+}
+
 /* MARQUEE */
 .marquee-wrapper {
   border-top: 1px solid var(--color-border);
@@ -3543,6 +3644,30 @@ a.cocktail-media {
   .botanicals-img-panel {
     aspect-ratio: 16 / 9;
     border-radius: 1rem;
+  }
+
+  /* El 16:9 sirve para fotos apaisadas; una botella vertical quedaba en una franja de ~190 px de alto. */
+  .botanicals-img-panel--studio {
+    aspect-ratio: 3 / 4;
+    max-height: 80vh;
+    max-height: 80svh;
+  }
+
+  /* La etiqueta pasa a flujo normal bajo la foto: su alto cambia con el ancho (2-3 líneas) y en absoluto pisaba la base. */
+  .botanicals-img-panel--studio {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .botanicals-img-panel--studio img {
+    flex: 1 1 0;
+    min-height: 0;
+    height: auto;
+    padding: 1.5rem 1rem 0.75rem;
+  }
+
+  .botanicals-img-panel--studio .botanicals-img-label {
+    position: static;
   }
 }
 

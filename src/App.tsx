@@ -122,6 +122,7 @@ const SIZES = {
   mosaic: "(min-width: 900px) 30vw, 50vw",
   film: "(min-width: 900px) 28vw, 70vw",
   presentation: "(min-width: 720px) 40vw, 100vw",
+  spotlight: "(min-width: 720px) 40vw, 100vw",
 };
 
 const herbalExpression = expressions.find((e) => e.id === "herbal")!;
@@ -674,6 +675,59 @@ function App({ page, cocktailId }: { page: Page; cocktailId?: string }) {
                 </div>
               </div>
             </a>
+          </div>
+        </div>
+      </section>
+
+      {/* Lanzamiento de la presentación Amber, justo después del hero para que en móvil se vea sin bajar mucho.
+          Sin animación de entrada: el contenido prerenderizado se ve aunque el JS aún no haya hidratado. */}
+      <section
+        id="nueva-presentacion"
+        className="spotlight"
+        aria-labelledby="spotlight-title"
+        style={{ "--expr": PRESENTATION_ACCENTS.amber } as CSSProperties}
+      >
+        <div className="container">
+          <div className="spotlight-card">
+            <div className="spotlight-media">
+              <Picture
+                src={herbalAmber.image}
+                alt={herbalAmber.imageAlt}
+                width={herbalAmber.imageWidth}
+                height={herbalAmber.imageHeight}
+                loading="lazy"
+                sizes={SIZES.spotlight}
+              />
+              <span className="spotlight-badge">Nuevo</span>
+            </div>
+            <div className="spotlight-copy">
+              <span className="section-eyebrow">Nueva presentación · Herbal Liqueur</span>
+              <h2 id="spotlight-title" className="section-title">
+                BAGPIPER HERBAL <span className="accent">{herbalAmber.name.toUpperCase()}</span>
+              </h2>
+              <p className="section-desc">
+                {herbalAmber.description} Por dentro, la receta original de hierbas, raíces y especias de siempre.
+              </p>
+              <div className="expr-card-specs">
+                <span>{herbalExpression.abv}</span>
+                <span>{herbalExpression.volume}</span>
+                <span>{herbalExpression.serve}</span>
+                <span>Corcho natural</span>
+              </div>
+              <div className="hero-actions">
+                <button
+                  type="button"
+                  className="btn btn-primary"
+                  onClick={() => openFicha("herbal", herbalPresentations.indexOf(herbalAmber))}
+                  aria-haspopup="dialog"
+                >
+                  Ver ficha {herbalAmber.name}
+                </button>
+                <a href="/herbal#presentaciones" className="btn btn-outline">
+                  Ver las dos presentaciones
+                </a>
+              </div>
+            </div>
           </div>
         </div>
       </section>
