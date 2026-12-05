@@ -10,6 +10,7 @@ import {
   herbalHighlights,
   herbalPresentations,
   herbalProfile,
+  HERO_REEL,
   cocktails,
   marqueeItems,
   navLinks,
@@ -35,32 +36,28 @@ const HERBAL_RITUAL_IMG = "/images/bagpiper-herbal-ritual.jpg";
 const HERBAL_PARTY_IMG = "/images/bagpiper-herbal-party.jpg";
 const HERBAL_LASERS_IMG = "/images/bagpiper-herbal-lasers.jpg";
 const HERBAL_BAR_IMG = "/images/bagpiper-herbal-bar.jpg";
+const HERBAL_TONIC_IMG = "/images/bagpiper-herbal-tonic.jpg";
 const NIGHTCLUB_IMG = "/images/bagpiper-nightclub.jpg";
 const CLUB_IMG = "/images/bagpiper-club.jpg";
-const HERO_POSTER = "/images/bagpiper-hero-poster.jpg";
-const HERO_VIDEO = "/images/bagpiper-reel.mp4";
+const HERO_POSTER = HERO_REEL.poster;
+const HERO_VIDEO = HERO_REEL.src;
 
 const GIN = {
   classicBar: "/images/bagpiper-gin-classic-bar.jpg",
   classicLondonDry: "/images/bagpiper-gin-classic-london-dry.jpg",
   classicTonic: "/images/bagpiper-gin-classic-gin-tonic.jpg",
   classicLemon: "/images/bagpiper-gin-classic-limon.jpg",
-  pinkGlass: "/images/bagpiper-gin-black-pink-copa.jpg",
-  pinkBerries: "/images/bagpiper-gin-black-pink-fruta-del-bosque.jpg",
-  pinkSummer: "/images/bagpiper-gin-black-pink-verano.jpg",
-  pinkGarden: "/images/bagpiper-gin-black-pink-jardin.jpg",
 };
 
 // Tramos del reel del hero (segundos). El fundido herbal→gin ocurre entre 9.2 y 10.0.
 const REEL_CHAPTERS = [
   { id: "herbal", label: "Herbal Liqueur", sub: "Expresión Herbal", start: 0, seekTo: 0, end: 9.6 },
-  { id: "gin", label: "London Dry Gin", sub: "Classic · Black Pink", start: 9.6, seekTo: 10, end: 20.25 },
+  { id: "gin", label: "London Dry Gin", sub: "Classic Gin", start: 9.6, seekTo: 10, end: 14.1 },
 ];
 
 const EXPRESSION_ACCENTS: Record<string, string> = {
   herbal: "#c4a36a",
   classic: "#8fb3e0",
-  "black-pink": "#e0789a",
 };
 
 // Color de cada presentación del Herbal en los botones de la portada (claros para contrastar con el fondo oscuro).
@@ -72,7 +69,7 @@ const PRESENTATION_ACCENTS: Record<HerbalPresentation["id"], string> = {
 const moodSlides = [
   { src: GIN.classicBar, label: "London Dry · Classic" },
   { src: HERBAL_RITUAL_IMG, label: "Herbal Liqueur" },
-  { src: GIN.pinkGlass, label: "London Dry · Black Pink" },
+  { src: GIN.classicLemon, label: "Classic · Gin Tonic" },
 ];
 
 type FilmItem = { src: string; label: string; alt: string };
@@ -83,27 +80,25 @@ const filmRows: FilmItem[][] = [
     { src: NIGHTCLUB_IMG, label: "Herbal · Night Sessions", alt: "Bagpiper Herbal Liqueur presentación Dark Green sobre barra de discoteca con luces violetas" },
     { src: GIN.classicBar, label: "Classic Gin · Bar", alt: "Bagpiper London Dry Gin Classic con copa de gin tonic en un bar" },
     { src: HERBAL_PARTY_IMG, label: "Herbal · Dance Floor", alt: "Bagpiper Herbal Liqueur y trago con naranja en una fiesta" },
-    { src: GIN.pinkGarden, label: "Black Pink · Garden", alt: "Bagpiper London Dry Gin Black Pink con frutos del bosque en jardín" },
+    { src: GIN.classicLondonDry, label: "Classic · London Dry", alt: "Botella de Bagpiper London Dry Gin Classic junto a una copa balón sobre mármol" },
     { src: HERBAL_LASERS_IMG, label: "Herbal · Lasers", alt: "Botella de Bagpiper Herbal Liqueur bajo luces láser violetas" },
     { src: GIN.classicTonic, label: "Classic · Gin Tonic", alt: "Bagpiper London Dry Gin Classic y copa balón con hielo" },
   ],
   [
-    { src: GIN.pinkSummer, label: "Black Pink · Summer", alt: "Bagpiper Black Pink gin rosado con copa de frutos rojos sobre mármol" },
+    { src: HERBAL_TONIC_IMG, label: "Herbal · Dark Piper Tonic", alt: "Bagpiper Herbal Liqueur con tónica, limón y romero sobre una barra nocturna" },
     { src: CLUB_IMG, label: "Herbal · Party", alt: "Botella de Bagpiper Herbal Liqueur en la barra de una fiesta" },
-    { src: GIN.classicLemon, label: "Classic · Lemon", alt: "Gin tonic de Bagpiper Classic con piel de limón" },
+    { src: GIN.classicLemon, label: "Classic · Lemon", alt: "Gin tonic de Bagpiper London Dry Gin Classic con piel de limón en copa balón" },
     { src: HERBAL_BAR_IMG, label: "Herbal · Bar", alt: "Bagpiper Herbal Liqueur sobre la barra de una discoteca" },
-    { src: GIN.pinkGlass, label: "Black Pink · Night", alt: "Bagpiper London Dry Gin Black Pink servido en copa con moras y frambuesas" },
+    { src: HERBAL_VERTICAL_IMG, label: "Herbal · Dark Green", alt: "Bagpiper Herbal Liqueur, presentación Dark Green, en una barra con luces de neón" },
     { src: HERBAL_RITUAL_IMG, label: "Herbal · Orange", alt: "Bagpiper Herbal Liqueur con trago corto de naranja" },
   ],
 ];
 
 const ginFilmRow: FilmItem[] = [
   { src: GIN.classicBar, label: "Classic · Bar", alt: "Bagpiper London Dry Gin Classic con gin tonic en un bar" },
-  { src: GIN.pinkGarden, label: "Black Pink · Garden", alt: "Bagpiper Black Pink gin con frutos del bosque en un jardín" },
+  { src: GIN.classicLondonDry, label: "Classic · London Dry", alt: "Bagpiper London Dry Gin Classic, botella transparente con copa balón sobre mármol" },
   { src: GIN.classicTonic, label: "Classic · Gin Tonic", alt: "Bagpiper Classic gin con copa balón y hielo" },
-  { src: GIN.pinkSummer, label: "Black Pink · Summer", alt: "Bagpiper Black Pink gin rosado sobre mármol con frutos rojos" },
   { src: GIN.classicLemon, label: "Classic · Lemon", alt: "Gin tonic Bagpiper Classic con piel de limón" },
-  { src: GIN.pinkGlass, label: "Black Pink · Night", alt: "Bagpiper Black Pink gin servido con moras y frambuesas" },
 ];
 
 const accentStyle = (id: string) => ({ "--expr": EXPRESSION_ACCENTS[id] }) as CSSProperties;
@@ -126,6 +121,8 @@ const SIZES = {
 };
 
 const herbalExpression = expressions.find((e) => e.id === "herbal")!;
+const classicExpression = expressions.find((e) => e.id === "classic")!;
+const classicCocktail = cocktails.find((c) => c.expressionId === "classic")!;
 const herbalAmber = herbalPresentations.find((p) => p.id === "amber")!;
 
 function ParallaxImg({ src, alt, className }: { src: string; alt: string; className?: string }) {
@@ -379,7 +376,8 @@ function App({ page, cocktailId }: { page: Page; cocktailId?: string }) {
     { compact = false, sectionId = "cocteles" }: { compact?: boolean; sectionId?: string } = {}
   ) => {
     const list = cocktails.filter(filter);
-    const gridClass = list.length === 2 ? "cocktail-grid--duo" : list.length === 3 ? "cocktail-grid--trio" : "";
+    const gridClass =
+      list.length === 1 ? "cocktail-grid--solo" : list.length === 2 ? "cocktail-grid--duo" : list.length === 3 ? "cocktail-grid--trio" : "";
     return (
       <motion.section id={sectionId} className="section" {...inView}>
         <div className="container">
@@ -478,13 +476,13 @@ function App({ page, cocktailId }: { page: Page; cocktailId?: string }) {
     to === "gin" ? (
       <section className="section crosslink" aria-label="Descubre Bagpiper London Dry Gin">
         <div className="container">
-          <a href="/gin" className="split-panel split-panel--gin crosslink-panel" style={accentStyle("black-pink")}>
-            <ParallaxImg src={GIN.pinkGlass} alt="Bagpiper London Dry Gin Black Pink servido en copa balón" />
+          <a href="/gin" className="split-panel split-panel--gin crosslink-panel" style={accentStyle("classic")}>
+            <ParallaxImg src={GIN.classicTonic} alt="Bagpiper London Dry Gin Classic con copa balón de gin tonic sobre una barra de madera" />
             <span className="split-panel-shade" aria-hidden="true" />
             <span className="split-panel-content">
               <span className="split-panel-tag">Descubre también · Expresión Gin</span>
               <span className="split-panel-title">Bagpiper London Dry Gin</span>
-              <span className="split-panel-line">Classic &amp; Black Pink. Seco, fresco y botánico.</span>
+              <span className="split-panel-line">Classic Gin. Seco, cítrico y botánico.</span>
               <span className="split-panel-cta">Ver Bagpiper Gin</span>
             </span>
           </a>
@@ -539,8 +537,8 @@ function App({ page, cocktailId }: { page: Page; cocktailId?: string }) {
             <span className="split-panel-cta">Ver Bagpiper Herbal</span>
           </span>
         </a>
-        <a href="/gin" className="split-panel split-panel--gin" style={accentStyle("black-pink")}>
-          <ParallaxImg src={GIN.pinkGlass} alt="Bagpiper London Dry Gin Black Pink servido en copa balón" />
+        <a href="/gin" className="split-panel split-panel--gin" style={accentStyle("classic")}>
+          <ParallaxImg src={GIN.classicTonic} alt="Bagpiper London Dry Gin Classic con copa balón de gin tonic sobre una barra de madera" />
           <span className="split-panel-shade" aria-hidden="true" />
           <span className="split-panel-content">
             <span className="split-panel-tag">Expresión Gin · 40% Vol.</span>
@@ -584,8 +582,8 @@ function App({ page, cocktailId }: { page: Page; cocktailId?: string }) {
                 BAGPIPER <span className="accent hero-title-sub">HERBAL LIQUEUR &amp; LONDON DRY GIN</span>
               </h1>
               <p className="section-desc">
-                {BRAND_STATEMENT} Dos expresiones, una misma leyenda: la receta herbal original y un London Dry Gin en
-                versiones Classic y Black Pink.
+                {BRAND_STATEMENT} Dos expresiones, una misma leyenda: la receta herbal original y un London Dry Gin
+                Classic, seco y cítrico.
               </p>
               <div className="hero-actions">
                 <a href="#elige" className="btn btn-primary">
@@ -762,14 +760,14 @@ function App({ page, cocktailId }: { page: Page; cocktailId?: string }) {
               <span className="split-panel-cta">Descubrir Bagpiper Herbal</span>
             </span>
           </a>
-          <a href="/gin" className="split-panel split-panel--gin" style={accentStyle("black-pink")}>
-            <ParallaxImg src={GIN.pinkGlass} alt="Bagpiper London Dry Gin Black Pink servido en copa balón con frutos del bosque" />
+          <a href="/gin" className="split-panel split-panel--gin" style={accentStyle("classic")}>
+            <ParallaxImg src={GIN.classicLemon} alt="Bagpiper London Dry Gin Classic con gin tonic y piel de limón en copa balón" />
             <span className="split-panel-shade" aria-hidden="true" />
             <span className="split-panel-content">
               <span className="split-panel-tag">02 · Expresión Gin</span>
               <span className="split-panel-title">London Dry Gin</span>
               <span className="split-panel-line">Seco. Fresco. Botánico.</span>
-              <span className="split-panel-meta">40% Vol. · Classic &amp; Black Pink</span>
+              <span className="split-panel-meta">40% Vol. · 750 ml · Classic Gin</span>
               <span className="split-panel-cta">Descubrir Bagpiper Gin</span>
             </span>
           </a>
@@ -846,7 +844,7 @@ function App({ page, cocktailId }: { page: Page; cocktailId?: string }) {
             <motion.div variants={fadeUp} className="gin-mosaic">
               <Picture src={GIN.classicBar} alt="Bagpiper London Dry Gin Classic con copa de gin tonic en un bar nocturno" width={718} height={1086} loading="lazy" />
               <Picture src={GIN.classicTonic} alt="Bagpiper London Dry Gin Classic y copa balón con hielo" width={1023} height={701} loading="lazy" />
-              <Picture src={GIN.pinkGarden} alt="Bagpiper London Dry Gin Black Pink con frutos del bosque en un jardín" width={1023} height={729} loading="lazy" />
+              <Picture src={GIN.classicLemon} alt="Gin tonic con Bagpiper London Dry Gin Classic y piel de limón en copa balón" width={1023} height={828} loading="lazy" />
             </motion.div>
 
             <div className="gin-content">
@@ -857,8 +855,8 @@ function App({ page, cocktailId }: { page: Page; cocktailId?: string }) {
                 </h2>
                 <p className="section-desc">
                   Desarrollada en Lamoille, Nevada, la expresión gin de Bagpiper es un London Dry infusionado al vapor y
-                  destilado a partir de 100% grano. Dos versiones, una misma firma: el Classic, seco y cítrico, y el Black
-                  Pink, con frutos del bosque.
+                  destilado a partir de 100% grano. Bagpiper Classic Gin: seco y limpio, con el enebro al frente y un final
+                  cítrico, hecho para el gin tonic en copa balón.
                 </p>
               </motion.div>
 
@@ -899,12 +897,11 @@ function App({ page, cocktailId }: { page: Page; cocktailId?: string }) {
               LA COLECCIÓN <span className="accent">BAGPIPER</span>
             </>,
             <>
-              {BRAND_STATEMENT} Herbal Liqueur y London Dry Gin en versiones Classic y Black Pink: abre la ficha de cada
-              botella.
+              {BRAND_STATEMENT} Herbal Liqueur y London Dry Gin Classic: abre la ficha de cada botella.
             </>
           )}
 
-          <div className="expr-grid">
+          <div className={`expr-grid ${expressions.length === 2 ? "expr-grid--duo" : ""}`}>
             {expressions.map((expr) => (
               <motion.button
                 variants={fadeUp}
@@ -946,7 +943,7 @@ function App({ page, cocktailId }: { page: Page; cocktailId?: string }) {
         <>
           CÓMO SE TOMA <span className="accent">BAGPIPER</span>
         </>,
-        "Frío y directo para el licor herbal; en copa balón con tónica para el gin. Cuatro recetas de la casa, dos por expresión.",
+        "Frío y directo para el licor herbal; en copa balón con tónica para el gin. Las recetas de la casa para cada expresión.",
         { compact: true }
       )}
 
@@ -1050,7 +1047,7 @@ function App({ page, cocktailId }: { page: Page; cocktailId?: string }) {
               />
               <div className="botanicals-img-label">
                 <span className="section-eyebrow">Perfil Aromático</span>
-                <p className="botanicals-img-copy">Hierbas · Raíces · Especias · Enebro · Frutos del bosque</p>
+                <p className="botanicals-img-copy">Hierbas · Raíces · Especias · Enebro · Cítricos</p>
               </div>
             </motion.div>
 
@@ -1063,8 +1060,8 @@ function App({ page, cocktailId }: { page: Page; cocktailId?: string }) {
                   <span className="text-outline">BOTÁNICA</span>
                 </h2>
                 <p className="section-desc">
-                  Crafted with selected herbs &amp; botanicals. Hierbas, raíces y especias para el licor herbal; enebro,
-                  cítricos y frutos del bosque para el gin. Dos perfiles que nacen del mismo bosque.
+                  Crafted with selected herbs &amp; botanicals. Hierbas, raíces y especias para el licor herbal; enebro y
+                  cítricos para el gin. Dos perfiles que nacen del mismo bosque.
                 </p>
               </motion.div>
 
@@ -1263,14 +1260,13 @@ function App({ page, cocktailId }: { page: Page; cocktailId?: string }) {
               BAGPIPER <span className="accent hero-title-sub hero-title-sub--gin">LONDON DRY GIN</span>
             </h1>
             <p className="section-desc hero-reveal" style={revealDelay(2)}>
-              {BRAND_STATEMENT} Bagpiper London Dry Gin —el gin Bagpiper— es su expresión gin: vapour infused y destilado a partir de 100%
-              grano, en dos versiones con una misma firma. El Classic, seco y cítrico; el Black Pink, rosado y con frutos
-              del bosque.
+              {BRAND_STATEMENT} Bagpiper London Dry Gin —el gin Bagpiper— es su expresión gin: Bagpiper Classic Gin,
+              vapour infused y destilado a partir de 100% grano. Seco y limpio, con el enebro al frente y un final cítrico.
             </p>
             {specChips(["40% Vol. · 80 Proof", "750 ml", "Vapour Infused", "100% Grano"])}
             <div className="hero-actions hero-reveal" style={revealDelay(4)}>
-              <a href="#versiones" className="btn btn-primary">
-                Classic &amp; Black Pink
+              <a href="#classic" className="btn btn-primary">
+                Bagpiper Classic Gin
               </a>
               <a href="#cocteles" className="btn btn-outline">
                 Gin tonic Bagpiper
@@ -1280,16 +1276,16 @@ function App({ page, cocktailId }: { page: Page; cocktailId?: string }) {
           <div className="product-hero-visual product-hero-visual--duo hero-reveal" style={revealDelay(2)}>
             <Picture
               src={GIN.classicLondonDry}
-              alt="Bagpiper London Dry Gin Classic, botella transparente con copa balón de gin tonic"
+              alt="Bagpiper London Dry Gin Classic, botella transparente con copa balón de gin tonic sobre mármol"
               width={654}
               height={1086}
               sizes={HERO_IMAGE_SIZES.gin}
               {...HIGH_PRIORITY}
             />
             <Picture
-              src={GIN.pinkBerries}
-              alt="Bagpiper London Dry Gin Black Pink, botella rosada con copa de frutos del bosque"
-              width={717}
+              src={GIN.classicBar}
+              alt="Bagpiper London Dry Gin Classic con gin tonic en la barra de un bar nocturno"
+              width={718}
               height={1086}
               sizes={HERO_IMAGE_SIZES.gin}
             />
@@ -1297,51 +1293,43 @@ function App({ page, cocktailId }: { page: Page; cocktailId?: string }) {
         </div>
       </section>
 
-      <motion.section id="versiones" className="section" {...inView}>
+      <section id="classic" className="spotlight spotlight--gin" aria-labelledby="classic-title" style={accentStyle(classicExpression.id)}>
         <div className="container">
-          {sectionHeader(
-            "Dos versiones",
-            <>
-              CLASSIC <span className="accent">&amp; BLACK PINK</span>
-            </>,
-            "La misma base London Dry, dos caracteres. Abre la ficha de cada botella."
-          )}
-          <div className="expr-grid expr-grid--duo">
-            {ginExpressions.map((expr) => (
-              <motion.button
-                variants={fadeUp}
-                key={expr.id}
-                type="button"
-                className="expr-card"
-                style={accentStyle(expr.id)}
-                onClick={() => openFicha(expr.id)}
-                aria-haspopup="dialog"
-                aria-label={`Ver ficha de Bagpiper ${expr.name} ${expr.short}`}
-              >
-                <div className="expr-card-media">
-                  <Picture src={expr.image} alt={expr.imageAlt} width={expr.imageWidth} height={expr.imageHeight} loading="lazy" />
-                  <span className="expr-card-family">{expr.familyLabel}</span>
-                </div>
-                <div className="expr-card-body">
-                  <span className="expr-card-tag">{expr.tag}</span>
-                  <h3 className="expr-card-title">
-                    Bagpiper {expr.name}
-                    <span>{expr.short}</span>
-                  </h3>
-                  <p className="expr-card-line">{expr.line}</p>
-                  <p className="expr-card-desc">{expr.description}</p>
-                  <div className="expr-card-specs">
-                    {expr.notes.map((note) => (
-                      <span key={note}>{note}</span>
-                    ))}
-                  </div>
-                  <span className="expr-card-cta">Ver ficha</span>
-                </div>
-              </motion.button>
-            ))}
+          <div className="spotlight-card">
+            <div className="spotlight-media spotlight-media--photo">
+              <Picture
+                src={GIN.classicTonic}
+                alt="Botella de Bagpiper London Dry Gin Classic 750 ml junto a una copa balón con hielo sobre una barra de madera"
+                loading="lazy"
+                sizes={SIZES.spotlight}
+              />
+            </div>
+            <div className="spotlight-copy">
+              <span className="section-eyebrow">La botella · {classicExpression.familyLabel}</span>
+              <h2 id="classic-title" className="section-title">
+                BAGPIPER <span className="accent">{classicExpression.short.toUpperCase()}</span>
+              </h2>
+              <p className="expr-card-line">{classicExpression.line}</p>
+              <p className="section-desc">{classicExpression.description}</p>
+              <div className="expr-card-specs">
+                <span>{classicExpression.abv}</span>
+                <span>{classicExpression.volume}</span>
+                {classicExpression.notes.map((note) => (
+                  <span key={note}>{note}</span>
+                ))}
+              </div>
+              <div className="hero-actions">
+                <button type="button" className="btn btn-primary" onClick={() => openFicha(classicExpression.id)} aria-haspopup="dialog">
+                  Ver ficha técnica
+                </button>
+                <a href={`/cocteles/${classicCocktail.id}`} className="btn btn-outline">
+                  Receta {classicCocktail.name}
+                </a>
+              </div>
+            </div>
           </div>
         </div>
-      </motion.section>
+      </section>
 
       {profileSection(
         "estilo",
@@ -1372,8 +1360,7 @@ function App({ page, cocktailId }: { page: Page; cocktailId?: string }) {
         <>
           CÓCTELES CON <span className="accent">BAGPIPER GIN</span>
         </>,
-        "Copa balón, hielo abundante y tónica fría: el gin tonic del gin Bagpiper en cada versión.",
-        { compact: true }
+        "Copa balón, hielo abundante y tónica fría: el gin tonic de la casa con Bagpiper London Dry Gin Classic."
       )}
 
       {faqSection(
@@ -1402,10 +1389,10 @@ function App({ page, cocktailId }: { page: Page; cocktailId?: string }) {
               CÓCTELES <span className="accent hero-title-sub">CON BAGPIPER</span>
             </h1>
             <p className="section-desc hero-reveal" style={revealDelay(2)}>
-              Cuatro recetas oficiales, dos por expresión: el herbal Bagpiper bien frío o con tónica, y el gin Bagpiper en
-              gin tonic Classic o Black Pink. Ingredientes, medidas y pasos para prepararlos en casa o en la barra.
+              Las recetas oficiales de la casa: el herbal Bagpiper bien frío o con tónica, y el gin tonic de Bagpiper
+              London Dry Gin Classic. Ingredientes, medidas y pasos para prepararlos en casa o en la barra.
             </p>
-            {specChips(["4 recetas", "Herbal Liqueur", "London Dry Gin", "2–3 min"])}
+            {specChips([`${cocktails.length} recetas`, "Herbal Liqueur", "London Dry Gin", "2–3 min"])}
             <div className="hero-actions hero-reveal" style={revealDelay(4)}>
               <a href="#recetas" className="btn btn-primary">
                 Ver las recetas
@@ -1415,7 +1402,7 @@ function App({ page, cocktailId }: { page: Page; cocktailId?: string }) {
               </a>
             </div>
           </div>
-          <div className="product-hero-visual product-hero-visual--quad hero-reveal" style={revealDelay(2)}>
+          <div className="product-hero-visual product-hero-visual--mosaic hero-reveal" style={revealDelay(2)}>
             {cocktails.map((c, i) => (
               <Picture
                 key={c.id}
@@ -1434,7 +1421,7 @@ function App({ page, cocktailId }: { page: Page; cocktailId?: string }) {
         () => true,
         "Las recetas",
         <>
-          CUATRO RECETAS <span className="accent">DOS EXPRESIONES</span>
+          LAS RECETAS <span className="accent">DE LA CASA</span>
         </>,
         "Elige una receta para ver los ingredientes, las medidas y el consejo de la casa.",
         { compact: true, sectionId: "recetas" }

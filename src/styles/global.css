@@ -909,7 +909,7 @@ html[data-age-ok] .age-gate:not(.age-gate--denied) {
 }
 
 .hero-title-sub--gin {
-  background: linear-gradient(120deg, #f7f1e8 0%, #8fb3e0 45%, #e0789a 100%) !important;
+  background: linear-gradient(120deg, #f7f1e8 0%, #8fb3e0 55%, #c4a36a 100%) !important;
   -webkit-background-clip: text !important;
   background-clip: text !important;
 }
@@ -1058,6 +1058,41 @@ html[data-age-ok] .age-gate:not(.age-gate--denied) {
   }
 }
 
+/* .expr-grid pasa a 3 columnas desde 980px; con dos botellas se queda en 2 y centrado. */
+@media (min-width: 980px) {
+  .expr-grid.expr-grid--duo {
+    grid-template-columns: repeat(2, 1fr);
+    max-width: 980px;
+    margin-inline: auto;
+  }
+}
+
+/* Una sola receta: tarjeta horizontal, foto a la izquierda y receta completa a la derecha. */
+@media (min-width: 720px) {
+  .cocktail-grid.cocktail-grid--solo {
+    grid-template-columns: 1fr;
+    max-width: 1040px;
+    margin-inline: auto;
+  }
+
+  .cocktail-grid--solo .cocktail-card {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  }
+
+  .cocktail-grid--solo .cocktail-media {
+    aspect-ratio: auto;
+    min-height: 100%;
+  }
+
+  .cocktail-grid--solo .cocktail-body {
+    justify-content: center;
+    padding: 2.25rem 2rem;
+    border-top: none;
+    border-left: 2px solid var(--expr);
+  }
+}
+
 .expr-card-desc {
   font-family: var(--font-serif);
   font-size: 1.02rem;
@@ -1090,13 +1125,13 @@ picture > source {
   display: none;
 }
 
-.product-hero-visual:not(.product-hero-visual--studio):not(.product-hero-visual--duo):not(.product-hero-visual--quad) img {
+.product-hero-visual:not(.product-hero-visual--studio):not(.product-hero-visual--duo):not(.product-hero-visual--mosaic) img {
   width: 100%;
   height: 100%;
   object-fit: cover;
 }
 
-.product-hero-visual--quad {
+.product-hero-visual--mosaic {
   display: grid;
   grid-template-columns: 1fr 1fr;
   grid-template-rows: 1fr 1fr;
@@ -1105,11 +1140,17 @@ picture > source {
   aspect-ratio: 1 / 1;
 }
 
-.product-hero-visual--quad img {
+.product-hero-visual--mosaic img {
   width: 100%;
+  min-height: 0;
   height: 100%;
   object-fit: cover;
   border: 1px solid var(--color-border-strong);
+}
+
+/* Con tres fotos, la primera ocupa la columna entera y las otras dos se apilan. */
+.product-hero-visual--mosaic > picture:first-child:nth-last-child(3) img {
+  grid-row: span 2;
 }
 
 .breadcrumb-step {
@@ -1266,7 +1307,7 @@ a.cocktail-media {
 }
 
 .reel-chapter--gin {
-  --chapter: linear-gradient(90deg, #8fb3e0, #e0789a);
+  --chapter: linear-gradient(90deg, #8fb3e0, #c4a36a);
 }
 
 .reel-chapter:hover,
@@ -1602,6 +1643,23 @@ a.cocktail-media {
   padding: 1.75rem 1rem 1rem;
   filter: brightness(1.05);
   mix-blend-mode: multiply;
+}
+
+/* Foto de ambiente en lugar de botella de estudio: sin fondo crema ni multiply.
+   Doble clase para ganarle al padding de .spotlight-media img en los media queries de abajo. */
+.spotlight-media.spotlight-media--photo {
+  background: #0d0c0b;
+}
+
+.spotlight-media.spotlight-media--photo img {
+  object-fit: cover;
+  padding: 0;
+  filter: none;
+  mix-blend-mode: normal;
+}
+
+.spotlight--gin {
+  padding-top: var(--spacing-lg);
 }
 
 .spotlight-badge {
@@ -2869,7 +2927,7 @@ a.cocktail-media {
 }
 
 .split-panel--gin .split-panel-title {
-  background: linear-gradient(120deg, #f7f1e8 0%, #8fb3e0 45%, #e0789a 100%);
+  background: linear-gradient(120deg, #f7f1e8 0%, #8fb3e0 55%, #c4a36a 100%);
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
   background-clip: text;

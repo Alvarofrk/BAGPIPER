@@ -1,6 +1,6 @@
 // Metadatos y datos estructurados por página. Se generan en el prerender a partir de content.ts,
 // así el JSON-LD siempre describe exactamente lo que la página muestra.
-import { BRAND_STATEMENT, cocktails, expressions, faqs, herbalPresentations, type Cocktail, type Page } from "./data/content";
+import { BRAND_STATEMENT, HERO_REEL, cocktails, expressions, faqs, herbalPresentations, type Cocktail, type Page } from "./data/content";
 import { HERO_IMAGE_SIZES } from "./data/lcp";
 import imageMeta from "./data/image-meta.json";
 
@@ -8,7 +8,7 @@ import imageMeta from "./data/image-meta.json";
 export const SITE = "https://www.bagpiper.site";
 
 /** Fecha de la última actualización real del contenido (lastmod del sitemap). Actualizar al cambiar textos o fotos. */
-export const CONTENT_UPDATED = "2026-11-18";
+export const CONTENT_UPDATED = "2026-12-04";
 
 type ImageVariants = { w: number; h: number; webp: { src: string; w: number }[] };
 const IMAGES = imageMeta.images as Record<string, ImageVariants>;
@@ -34,7 +34,7 @@ const STATIC_PAGES: Record<Exclude<Page, "cocktail">, PageMeta> = {
     path: "/",
     title: "Bagpiper Sitio Oficial | Herbal Liqueur & London Dry Gin",
     description:
-      "Sitio oficial de Bagpiper: licores herbales y gines de alta calidad de Lamoille, Nevada (USA). Herbal Liqueur 35% y London Dry Gin Classic y Black Pink 40%.",
+      "Sitio oficial de Bagpiper: licores herbales y gines de alta calidad de Lamoille, Nevada (USA). Herbal Liqueur 35% en Dark Green y Amber, y London Dry Gin Classic 40%.",
     ogTitle: "Bagpiper | Herbal Liqueur & London Dry Gin · Lamoille, Nevada",
     ogImage: OG("/images/bagpiper-og.jpg"),
     ogImageAlt: "Bagpiper Herbal Liqueur y London Dry Gin",
@@ -55,12 +55,12 @@ const STATIC_PAGES: Record<Exclude<Page, "cocktail">, PageMeta> = {
   },
   gin: {
     path: "/gin",
-    title: "Bagpiper Gin | London Dry Gin Classic & Black Pink · Oficial",
+    title: "Bagpiper Gin | London Dry Gin Classic · Sitio Oficial",
     description:
-      "Bagpiper London Dry Gin: vapour infused, 100% grano, 40% vol. Versiones Classic y Black Pink con frutos del bosque. Desarrollado en Lamoille, Nevada.",
-    ogTitle: "Bagpiper London Dry Gin — Classic & Black Pink",
-    ogImage: OG("/images/bagpiper-gin-og.jpg"),
-    ogImageAlt: "Bagpiper London Dry Gin Classic y Black Pink",
+      "Bagpiper London Dry Gin Classic: vapour infused, 100% grano, 40% vol., 750 ml. Seco y cítrico, con el enebro al frente. Desarrollado en Lamoille, Nevada.",
+    ogTitle: "Bagpiper London Dry Gin Classic — Gin de Lamoille, Nevada",
+    ogImage: OG("/images/bagpiper-gin-classic-og.jpg"),
+    ogImageAlt: "Botella de Bagpiper London Dry Gin Classic con copa balón de gin tonic",
     trail: [{ name: "Bagpiper London Dry Gin", path: "/gin" }],
     preload: { src: "/images/bagpiper-gin-classic-london-dry.jpg", sizes: HERO_IMAGE_SIZES.gin },
   },
@@ -68,7 +68,7 @@ const STATIC_PAGES: Record<Exclude<Page, "cocktail">, PageMeta> = {
     path: "/cocteles",
     title: "Cócteles con Bagpiper | Recetas de Gin Tonic y Licor Herbal",
     description:
-      "Recetas oficiales con Bagpiper: gin tonic con London Dry Gin Classic y Black Pink, y cócteles con el licor herbal. Ingredientes, medidas y pasos.",
+      "Recetas oficiales con Bagpiper: cócteles con el licor herbal y el gin tonic de London Dry Gin Classic. Ingredientes, medidas y pasos.",
     ogTitle: "Cócteles con Bagpiper — Recetas de la casa",
     ogImage: OG(RECIPE_IMAGES["piper-classic-tonic"][0].src, RECIPE_IMAGES["piper-classic-tonic"][0].w, RECIPE_IMAGES["piper-classic-tonic"][0].h),
     ogImageAlt: "Gin tonic con Bagpiper London Dry Gin Classic",
@@ -81,7 +81,6 @@ const STATIC_PAGES: Record<Exclude<Page, "cocktail">, PageMeta> = {
 const SHORT_EXPRESSION: Record<string, string> = {
   herbal: "Bagpiper Herbal",
   classic: "Bagpiper Gin Classic",
-  "black-pink": "Bagpiper Gin Black Pink",
 };
 
 const cocktailMeta = (c: Cocktail): PageMeta => {
@@ -128,15 +127,17 @@ const imageCredits = {
   copyrightNotice: "© Bagpiper · Smith & Johnson & Co.",
 };
 
-const imageObject = (src: string, caption: string, id?: string) => {
-  const size = IMAGES[src];
+const imageObject = (src: string, caption: string, id?: string, fallbackSize?: { w: number; h: number }) => {
+  const size = IMAGES[src] ?? fallbackSize;
   return {
     "@type": "ImageObject",
     ...(id ? { "@id": id } : {}),
     url: abs(src),
     contentUrl: abs(src),
+    name: caption,
     caption,
     ...(size ? { width: size.w, height: size.h } : {}),
+    encodingFormat: src.endsWith(".png") ? "image/png" : "image/jpeg",
     ...imageCredits,
   };
 };
@@ -182,7 +183,6 @@ const website = {
 const EXPRESSION_NAMES: Record<string, string> = {
   herbal: "Bagpiper Herbal Liqueur",
   classic: "Bagpiper London Dry Gin Classic",
-  "black-pink": "Bagpiper London Dry Gin Black Pink",
 };
 
 const expressionThing = (id: string) => {
@@ -197,7 +197,7 @@ const expressionThing = (id: string) => {
     image:
       e.id === "herbal"
         ? herbalPresentations.map((p) => imageObject(p.image, p.imageAlt))
-        : imageObject(e.image, e.imageAlt),
+        : [imageObject(e.image, e.imageAlt), ...(e.gallery ?? []).map((g) => imageObject(g.src, g.alt))],
     url,
     brand: { "@id": BRAND_ID },
     additionalProperty: [
@@ -274,7 +274,10 @@ const webPage = (meta: PageMeta, url: string, type: string, extra: Record<string
 export function buildJsonLd(page: Page, cocktailId?: string) {
   const meta = pageMeta(page, cocktailId);
   const url = urlOf(meta.path);
-  const primaryImage = imageObject(meta.ogImage.src, meta.ogImageAlt, `${url}#primaryimage`);
+  const primaryImage = {
+    ...imageObject(meta.ogImage.src, meta.ogImageAlt, `${url}#primaryimage`, meta.ogImage),
+    representativeOfPage: true,
+  };
   const graph: (Record<string, unknown> | null)[] = [organization, brand, website, primaryImage, breadcrumbList(meta, url)];
 
   if (page === "home") {
@@ -293,18 +296,18 @@ export function buildJsonLd(page: Page, cocktailId?: string) {
       {
         "@type": "VideoObject",
         "@id": `${SITE}/#reel`,
-        name: "Bagpiper — Herbal Liqueur & London Dry Gin",
+        name: "Bagpiper — Herbal Liqueur & London Dry Gin Classic",
         description:
-          "Reel oficial de Bagpiper: Herbal Liqueur y London Dry Gin en versiones Classic y Black Pink. Desarrollado en Lamoille, Nevada.",
-        thumbnailUrl: abs("/images/bagpiper-hero-poster.jpg"),
-        contentUrl: abs("/images/bagpiper-reel.mp4"),
-        uploadDate: "2026-10-31",
-        duration: "PT20S",
+          "Reel oficial de Bagpiper: Herbal Liqueur y London Dry Gin Classic. Desarrollado en Lamoille, Nevada.",
+        thumbnailUrl: abs(HERO_REEL.poster),
+        contentUrl: abs(HERO_REEL.src),
+        uploadDate: "2026-12-04",
+        duration: `PT${HERO_REEL.seconds}S`,
         publisher: { "@id": ORG_ID },
       }
     );
   } else if (page === "herbal" || page === "gin") {
-    const ids = page === "herbal" ? ["herbal"] : ["classic", "black-pink"];
+    const ids = expressions.filter((e) => e.family === page).map((e) => e.id);
     graph.push(webPage(meta, url, "WebPage", { about: ids.map((id) => ({ "@id": `${url}#${id}` })) }), ...ids.map(expressionThing));
   } else if (page === "cocteles") {
     // Página resumen: lista de recetas con URL propia (patrón de carrusel de recetas de Google).
@@ -338,11 +341,11 @@ export function renderSitemap(entries: { page: Page; cocktailId?: string; html: 
       page === "home"
         ? `
     <video:video>
-      <video:thumbnail_loc>${abs("/images/bagpiper-hero-poster.jpg")}</video:thumbnail_loc>
-      <video:title>Bagpiper — Herbal Liqueur &amp; London Dry Gin</video:title>
-      <video:description>Reel oficial de Bagpiper: Herbal Liqueur y London Dry Gin Classic y Black Pink.</video:description>
-      <video:content_loc>${abs("/images/bagpiper-reel.mp4")}</video:content_loc>
-      <video:duration>20</video:duration>
+      <video:thumbnail_loc>${abs(HERO_REEL.poster)}</video:thumbnail_loc>
+      <video:title>Bagpiper — Herbal Liqueur &amp; London Dry Gin Classic</video:title>
+      <video:description>Reel oficial de Bagpiper: Herbal Liqueur y London Dry Gin Classic. Desarrollado en Lamoille, Nevada.</video:description>
+      <video:content_loc>${abs(HERO_REEL.src)}</video:content_loc>
+      <video:duration>${HERO_REEL.seconds}</video:duration>
       <video:family_friendly>no</video:family_friendly>
     </video:video>`
         : "";

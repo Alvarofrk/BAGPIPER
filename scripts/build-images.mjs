@@ -32,7 +32,7 @@ const webp = (input, output, width) =>
 const skip = new Set([
   "bagpiper-og.jpg",
   "bagpiper-herbal-og.jpg",
-  "bagpiper-gin-og.jpg",
+  "bagpiper-gin-classic-og.jpg",
   "bagpiper-hero-poster.jpg",
   "bagpiper-cellar.jpg",
   "bagpiper-darkness.jpg",
@@ -65,7 +65,6 @@ const recipeCrops = [
   { slug: "herbal-orange", file: "bagpiper-herbal-ritual.jpg", focus: 0.3 },
   { slug: "dark-piper-tonic", file: "bagpiper-herbal-tonic.jpg", focus: 0.5 },
   { slug: "piper-classic-tonic", file: "bagpiper-gin-classic-limon.jpg", focus: 0.55 },
-  { slug: "black-pink-berry-tonic", file: "bagpiper-gin-black-pink-verano.jpg", focus: 0.6 },
 ];
 const ratios = [
   { name: "16x9", rw: 16, rh: 9 },

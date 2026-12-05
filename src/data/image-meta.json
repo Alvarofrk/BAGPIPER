@@ -14,54 +14,6 @@
         }
       ]
     },
-    "/images/bagpiper-gin-black-pink-copa.jpg": {
-      "w": 713,
-      "h": 1086,
-      "webp": [
-        {
-          "src": "/images/bagpiper-gin-black-pink-copa.webp",
-          "w": 713
-        }
-      ]
-    },
-    "/images/bagpiper-gin-black-pink-fruta-del-bosque.jpg": {
-      "w": 717,
-      "h": 1086,
-      "webp": [
-        {
-          "src": "/images/bagpiper-gin-black-pink-fruta-del-bosque.webp",
-          "w": 717
-        }
-      ]
-    },
-    "/images/bagpiper-gin-black-pink-jardin.jpg": {
-      "w": 1023,
-      "h": 729,
-      "webp": [
-        {
-          "src": "/images/bagpiper-gin-black-pink-jardin-640.webp",
-          "w": 640
-        },
-        {
-          "src": "/images/bagpiper-gin-black-pink-jardin.webp",
-          "w": 1023
-        }
-      ]
-    },
-    "/images/bagpiper-gin-black-pink-verano.jpg": {
-      "w": 1023,
-      "h": 797,
-      "webp": [
-        {
-          "src": "/images/bagpiper-gin-black-pink-verano-640.webp",
-          "w": 640
-        },
-        {
-          "src": "/images/bagpiper-gin-black-pink-verano.webp",
-          "w": 1023
-        }
-      ]
-    },
     "/images/bagpiper-gin-classic-bar.jpg": {
       "w": 718,
       "h": 1086,
@@ -279,23 +231,6 @@
         "src": "/images/recetas/piper-classic-tonic-1x1.jpg",
         "w": 828,
         "h": 828
-      }
-    ],
-    "black-pink-berry-tonic": [
-      {
-        "src": "/images/recetas/black-pink-berry-tonic-16x9.jpg",
-        "w": 1023,
-        "h": 575
-      },
-      {
-        "src": "/images/recetas/black-pink-berry-tonic-4x3.jpg",
-        "w": 1023,
-        "h": 767
-      },
-      {
-        "src": "/images/recetas/black-pink-berry-tonic-1x1.jpg",
-        "w": 797,
-        "h": 797
       }
     ]
   }

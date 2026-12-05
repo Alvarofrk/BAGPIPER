@@ -1,6 +1,13 @@
 export const BRAND_STATEMENT =
   "Bagpiper es una línea de licores herbales y gines de alta calidad desarrollada en Estados Unidos — Lamoille, Nevada.";
 
+// Reel del hero de la portada. /images/* se sirve como immutable: un video nuevo necesita un nombre nuevo.
+export const HERO_REEL = {
+  src: "/images/bagpiper-reel-herbal-gin-classic.mp4",
+  poster: "/images/bagpiper-hero-poster.jpg",
+  seconds: 14,
+};
+
 export const navLinks = [
   // Rutas absolutas: el menú funciona igual desde la portada y desde /herbal o /gin.
   { label: "Expresiones", href: "/#elige" },
@@ -33,7 +40,6 @@ export const marqueeItems = [
   "Lamoille, Nevada",
   "The Dark Piper",
   "Classic Gin",
-  "Black Pink",
   "Smith & Johnson",
   "Vapour Infused",
   "Serve Cold",
@@ -99,15 +105,14 @@ export const botanicals = [
   "Brezo",
   "Enebro",
   "Cítricos",
-  "Frutos del bosque",
+  "Piel de limón",
 ];
 
 export const regions = [
   { name: "Hierbas & raíces", role: "Licor herbal · cuerpo y profundidad" },
   { name: "Especias & flores", role: "Licor herbal · carácter y matices" },
-  { name: "Enebro", role: "Gin · columna London Dry" },
-  { name: "Cítricos", role: "Gin Classic · frescura" },
-  { name: "Frutos del bosque", role: "Gin Black Pink · dulzor botánico" },
+  { name: "Enebro", role: "Gin Classic · columna London Dry" },
+  { name: "Cítricos", role: "Gin Classic · frescura y final seco" },
 ];
 
 export type HerbalPresentation = {
@@ -167,6 +172,8 @@ export type Expression = {
   imageWidth: number;
   imageHeight: number;
   studio?: boolean;
+  /** Fotos adicionales de la botella que se publican en su schema (Google Imágenes). */
+  gallery?: { src: string; alt: string }[];
 };
 
 export const expressions: Expression[] = [
@@ -209,25 +216,14 @@ export const expressions: Expression[] = [
     imageAlt: "Bagpiper London Dry Gin Classic, botella transparente con copa balón de gin tonic sobre mármol",
     imageWidth: 654,
     imageHeight: 1086,
-  },
-  {
-    id: "black-pink",
-    family: "gin",
-    familyLabel: "Gin",
-    tag: "Expresión Gin",
-    name: "London Dry Gin",
-    short: "Black Pink",
-    line: "Vapour infused · Fruta del bosque",
-    description:
-      "La versión rosada de la casa: London Dry con frutos del bosque —frambuesa, mora y arándano— sobre la base de enebro. Color vibrante, perfil frutal y seco a la vez.",
-    notes: ["Frutos del bosque", "Frambuesa", "Mora", "Enebro"],
-    abv: "40% VOL.",
-    volume: "750 ML",
-    serve: "Pink Tonic",
-    image: "/images/bagpiper-gin-black-pink-fruta-del-bosque.jpg",
-    imageAlt: "Bagpiper London Dry Gin Black Pink fruta del bosque, botella rosada con copa de frutos rojos",
-    imageWidth: 717,
-    imageHeight: 1086,
+    gallery: [
+      {
+        src: "/images/bagpiper-gin-classic-gin-tonic.jpg",
+        alt: "Botella de Bagpiper London Dry Gin Classic 750 ml junto a una copa balón con hielo sobre una barra de madera",
+      },
+      { src: "/images/bagpiper-gin-classic-bar.jpg", alt: "Bagpiper London Dry Gin Classic con gin tonic en la barra de un bar nocturno" },
+      { src: "/images/bagpiper-gin-classic-limon.jpg", alt: "Gin tonic con Bagpiper London Dry Gin Classic y piel de limón en copa balón" },
+    ],
   },
 ];
 
@@ -346,33 +342,6 @@ export const cocktails: Cocktail[] = [
     imageWidth: 1023,
     imageHeight: 828,
   },
-  {
-    id: "black-pink-berry-tonic",
-    expressionId: "black-pink",
-    expression: "Bagpiper London Dry Gin Black Pink",
-    name: "Black Pink Berry Tonic",
-    tagline: "Rosado, frutal y fresco, con frutos del bosque.",
-    intro:
-      "Black Pink Berry Tonic es el gin tonic rosado de Bagpiper: London Dry Gin Black Pink con tónica fría y frutos del bosque. Frambuesa, mora y arándano sobre la base de enebro.",
-    tip: "Congela algunas frambuesas y moras y úsalas como hielo: enfrían sin aguar y suman color.",
-    minutes: 3,
-    glass: "Copa balón",
-    ingredients: [
-      "50 ml de Bagpiper London Dry Gin Black Pink",
-      "150 ml de tónica fría",
-      "Hielo",
-      "Frambuesas, moras y arándanos",
-    ],
-    steps: [
-      "Llena la copa balón con hielo.",
-      "Agrega los frutos del bosque y el gin.",
-      "Completa con tónica y remueve suave.",
-    ],
-    image: "/images/bagpiper-gin-black-pink-verano.jpg",
-    imageAlt: "Gin tonic Black Pink Berry Tonic con Bagpiper London Dry Gin Black Pink y frutos del bosque",
-    imageWidth: 1023,
-    imageHeight: 797,
-  },
 ];
 
 /** Páginas del sitio. "cocktail" es la plantilla de /cocteles/<id>, que recibe además el id de la receta. */
@@ -431,12 +400,12 @@ export type Faq = { q: string; a: string; pages: Page[] };
 export const faqs: Faq[] = [
   {
     q: "¿Qué es Bagpiper?",
-    a: "Bagpiper es una línea de licores herbales y gines de alta calidad desarrollada en Estados Unidos — Lamoille, Nevada — por Smith & Johnson & Co. Hoy reúne dos expresiones: Herbal Liqueur y London Dry Gin, este último en versiones Classic y Black Pink. Sitio oficial: bagpiper.site.",
+    a: "Bagpiper es una línea de licores herbales y gines de alta calidad desarrollada en Estados Unidos — Lamoille, Nevada — por Smith & Johnson & Co. Hoy reúne dos expresiones: Herbal Liqueur y London Dry Gin Classic. Sitio oficial: bagpiper.site.",
     pages: ["home"],
   },
   {
     q: "¿Qué expresiones tiene Bagpiper?",
-    a: "Dos expresiones: Bagpiper Herbal Liqueur (licor herbal, 35% vol., 750 ml) y Bagpiper London Dry Gin (40% vol., 750 ml), que se presenta en dos versiones: Classic y Black Pink, con frutos del bosque.",
+    a: "Dos expresiones: Bagpiper Herbal Liqueur (licor herbal, 35% vol., 750 ml), en presentaciones Dark Green y Amber, y Bagpiper London Dry Gin Classic (40% vol., 750 ml), seco y cítrico.",
     pages: ["home"],
   },
   {
@@ -461,22 +430,22 @@ export const faqs: Faq[] = [
   },
   {
     q: "¿Qué es Bagpiper London Dry Gin?",
-    a: "Es el gin de Bagpiper: un London Dry vapour infused, destilado a partir de 100% grano, con 40% vol. (80 proof) en botella de 750 ml. Se presenta en dos versiones: Classic y Black Pink.",
+    a: "Es el gin de Bagpiper: un London Dry vapour infused, destilado a partir de 100% grano, con 40% vol. (80 proof) en botella de 750 ml. Su versión es Bagpiper Classic Gin.",
     pages: ["gin"],
   },
   {
-    q: "¿Qué diferencia hay entre Bagpiper Classic y Black Pink?",
-    a: "El Classic es el London Dry tradicional, seco y cítrico, con el enebro al frente. El Black Pink es la versión rosada, con frutos del bosque —frambuesa, mora y arándano— sobre la misma base de enebro.",
+    q: "¿A qué sabe Bagpiper London Dry Gin Classic?",
+    a: "Es un London Dry tradicional: seco y limpio, con el enebro al frente y un final cítrico. Al infusionarse al vapor, los botánicos aportan aroma sin pesar en boca, por eso funciona tan bien en gin tonic.",
     pages: ["gin"],
   },
   {
     q: "¿Cómo se toma el gin Bagpiper?",
-    a: "En gin tonic: copa balón con abundante hielo, una medida de gin y tónica fría. El Classic va con piel de limón; el Black Pink con frambuesas, moras y arándanos.",
+    a: "En gin tonic: copa balón con abundante hielo, una medida de Bagpiper London Dry Gin Classic, tónica fría y piel de limón.",
     pages: ["home", "gin"],
   },
   {
     q: "¿Qué cócteles se preparan con Bagpiper?",
-    a: "Con el licor herbal: Herbal Orange (frío, con hielo y naranja) y Dark Piper Tonic (con tónica, limón y romero). Con el gin: Piper Classic Tonic (London Dry Classic, tónica y piel de limón) y Black Pink Berry Tonic (Black Pink, tónica y frutos del bosque).",
+    a: "Con el licor herbal: Herbal Orange (frío, con hielo y naranja) y Dark Piper Tonic (con tónica, limón y romero). Con el gin: Piper Classic Tonic (London Dry Gin Classic, tónica y piel de limón).",
     pages: ["home", "cocteles"],
   },
   {

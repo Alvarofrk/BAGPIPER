@@ -9,7 +9,8 @@
     { "source": "/index", "destination": "/", "permanent": true },
     { "source": "/sitemap", "destination": "/sitemap.xml", "permanent": true },
     { "source": "/sitemaps.xml", "destination": "/sitemap.xml", "permanent": true },
-    { "source": "/sitemap_index.xml", "destination": "/sitemap.xml", "permanent": true }
+    { "source": "/sitemap_index.xml", "destination": "/sitemap.xml", "permanent": true },
+    { "source": "/cocteles/black-pink-berry-tonic", "destination": "/cocteles/piper-classic-tonic", "permanent": true }
   ],
   "headers": [
     {
