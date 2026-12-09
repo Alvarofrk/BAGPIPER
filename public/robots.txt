@@ -1,7 +1,16 @@
 # robots.txt — https://www.bagpiper.site
-# Todo el sitio es público e indexable (incluye buscadores y asistentes de IA).
+# Sitio público e indexable (incluye Google Imágenes y asistentes de IA).
 User-agent: *
 Allow: /
 Disallow: /404
+
+User-agent: Googlebot
+Allow: /
+
+User-agent: Googlebot-Image
+Allow: /
+
+User-agent: Bingbot
+Allow: /
 
 Sitemap: https://www.bagpiper.site/sitemap.xml

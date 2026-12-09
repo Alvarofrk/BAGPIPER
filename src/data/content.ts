@@ -137,7 +137,7 @@ export const herbalPresentations: HerbalPresentation[] = [
     description:
       "Botella verde profundo con tapa negra, la etiqueta vintage de Smith & Johnson y la contraetiqueta A Secret Blend of Fine Botanicals.",
     image: "/images/bagpiper-herbal-packshot.jpg",
-    imageAlt: "Bagpiper Herbal Liqueur, presentación Dark Green: botella verde oscuro 750 ml, 35% vol., etiqueta Smith & Johnson",
+    imageAlt: "Bagpiper Herbal — Bagpiper Herbal Liqueur Dark Green, botella verde 750 ml, licor herbal 35% vol.",
     imageWidth: 800,
     imageHeight: 1200,
   },
@@ -148,7 +148,7 @@ export const herbalPresentations: HerbalPresentation[] = [
     description:
       "Vidrio transparente que deja ver el color oscuro del licor, tapón de corcho natural y la misma etiqueta vintage de Smith & Johnson Master Liquormakers.",
     image: "/images/bagpiper-herbal-amber.jpg",
-    imageAlt: "Bagpiper Herbal Liqueur, presentación Amber: botella de vidrio transparente con tapón de corcho, 750 ml, 35% vol., etiqueta Smith & Johnson",
+    imageAlt: "Bagpiper Herbal — Bagpiper Herbal Liqueur Amber, botella transparente 750 ml, licor herbal 35% vol.",
     imageWidth: 1024,
     imageHeight: 1536,
   },
@@ -213,16 +213,16 @@ export const expressions: Expression[] = [
     volume: "750 ML",
     serve: "Gin & Tonic",
     image: "/images/bagpiper-gin-classic-london-dry.jpg",
-    imageAlt: "Bagpiper London Dry Gin Classic, botella transparente con copa balón de gin tonic sobre mármol",
+    imageAlt: "Bagpiper Gin — Bagpiper London Dry Gin Classic, botella 750 ml 40% vol. con gin tonic en copa balón",
     imageWidth: 654,
     imageHeight: 1086,
     gallery: [
       {
         src: "/images/bagpiper-gin-classic-gin-tonic.jpg",
-        alt: "Botella de Bagpiper London Dry Gin Classic 750 ml junto a una copa balón con hielo sobre una barra de madera",
+        alt: "Bagpiper Gin Classic — botella de Bagpiper London Dry Gin 750 ml con copa balón e hielo",
       },
-      { src: "/images/bagpiper-gin-classic-bar.jpg", alt: "Bagpiper London Dry Gin Classic con gin tonic en la barra de un bar nocturno" },
-      { src: "/images/bagpiper-gin-classic-limon.jpg", alt: "Gin tonic con Bagpiper London Dry Gin Classic y piel de limón en copa balón" },
+      { src: "/images/bagpiper-gin-classic-bar.jpg", alt: "Bagpiper Gin — Bagpiper London Dry Gin Classic con gin tonic en barra de bar" },
+      { src: "/images/bagpiper-gin-classic-limon.jpg", alt: "Bagpiper Gin tonic — Bagpiper London Dry Gin Classic con piel de limón en copa balón" },
     ],
   },
 ];
@@ -282,7 +282,7 @@ export const cocktails: Cocktail[] = [
       "Exprime la piel de naranja sobre el vaso y decora con la rodaja.",
     ],
     image: "/images/bagpiper-herbal-ritual.jpg",
-    imageAlt: "Cóctel Herbal Orange: Bagpiper Herbal Liqueur con hielo y naranja en vaso corto",
+    imageAlt: "Bagpiper Herbal Orange — cóctel con Bagpiper Herbal Liqueur, hielo y naranja",
     imageWidth: 1280,
     imageHeight: 720,
     // Encuadra el vaso: la etiqueta de este fotograma (generado por IA) muestra una graduación incorrecta.
@@ -311,7 +311,7 @@ export const cocktails: Cocktail[] = [
       "Remueve suave y decora con limón y romero.",
     ],
     image: "/images/bagpiper-herbal-tonic.jpg",
-    imageAlt: "Cóctel Dark Piper Tonic con Bagpiper Herbal Liqueur, tónica, limón y romero sobre barra nocturna",
+    imageAlt: "Bagpiper Herbal — Dark Piper Tonic con Bagpiper Herbal Liqueur, tónica, limón y romero",
     imageWidth: 720,
     imageHeight: 880,
   },
@@ -338,7 +338,7 @@ export const cocktails: Cocktail[] = [
       "Perfuma con la piel de limón.",
     ],
     image: "/images/bagpiper-gin-classic-limon.jpg",
-    imageAlt: "Gin tonic Piper Classic Tonic con Bagpiper London Dry Gin Classic y piel de limón en copa balón",
+    imageAlt: "Bagpiper Gin tonic — Piper Classic Tonic con Bagpiper London Dry Gin Classic y limón",
     imageWidth: 1023,
     imageHeight: 828,
   },
@@ -400,17 +400,22 @@ export type Faq = { q: string; a: string; pages: Page[] };
 export const faqs: Faq[] = [
   {
     q: "¿Qué es Bagpiper?",
-    a: "Bagpiper es una línea de licores herbales y gines de alta calidad desarrollada en Estados Unidos — Lamoille, Nevada — por Smith & Johnson & Co. Hoy reúne dos expresiones: Herbal Liqueur y London Dry Gin Classic. Sitio oficial: bagpiper.site.",
+    a: "Bagpiper es una marca de licores herbales y gines de alta calidad de Lamoille, Nevada (USA). Incluye Bagpiper Herbal Liqueur (licor herbal) y Bagpiper Gin / London Dry Gin Classic. Sitio oficial: www.bagpiper.site.",
     pages: ["home"],
   },
   {
     q: "¿Qué expresiones tiene Bagpiper?",
-    a: "Dos expresiones: Bagpiper Herbal Liqueur (licor herbal, 35% vol., 750 ml), en presentaciones Dark Green y Amber, y Bagpiper London Dry Gin Classic (40% vol., 750 ml), seco y cítrico.",
+    a: "Dos expresiones: Bagpiper Herbal (Bagpiper Herbal Liqueur, 35% vol., 750 ml) en Dark Green y Amber, y Bagpiper Gin (Bagpiper London Dry Gin Classic, 40% vol., 750 ml).",
     pages: ["home"],
   },
   {
+    q: "¿Qué es Bagpiper Herbal?",
+    a: "Bagpiper Herbal o Bagpiper Herbal Liqueur es el licor herbal de Bagpiper: hierbas, raíces, especias y botánicos de Lamoille, Nevada. 35% vol., 750 ml. Serve cold.",
+    pages: ["home", "herbal"],
+  },
+  {
     q: "¿Qué es Bagpiper Herbal Liqueur?",
-    a: "Es el licor herbal de Bagpiper: una receta original de hierbas, raíces, especias y botánicos, desarrollada en Lamoille, Nevada. 35% vol., botella de 750 ml. Se sirve muy frío.",
+    a: "Bagpiper Herbal Liqueur es el licor herbal oficial de Bagpiper: receta original de hierbas, raíces, especias y botánicos. 35% vol., botella de 750 ml. Se sirve muy frío.",
     pages: ["herbal"],
   },
   {
@@ -429,18 +434,23 @@ export const faqs: Faq[] = [
     pages: ["herbal"],
   },
   {
+    q: "¿Qué es Bagpiper Gin?",
+    a: "Bagpiper Gin es el London Dry Gin Classic de Bagpiper: vapour infused, destilado a partir de 100% grano, 40% vol. (80 proof), botella de 750 ml. También se busca como Bagpiper London Dry Gin o Bagpiper Gin Classic.",
+    pages: ["home", "gin"],
+  },
+  {
     q: "¿Qué es Bagpiper London Dry Gin?",
-    a: "Es el gin de Bagpiper: un London Dry vapour infused, destilado a partir de 100% grano, con 40% vol. (80 proof) en botella de 750 ml. Su versión es Bagpiper Classic Gin.",
+    a: "Bagpiper London Dry Gin Classic es el gin oficial de Bagpiper: vapour infused, 100% grano, 40% vol., 750 ml. Es el mismo Bagpiper Gin Classic de la casa.",
     pages: ["gin"],
   },
   {
     q: "¿A qué sabe Bagpiper London Dry Gin Classic?",
-    a: "Es un London Dry tradicional: seco y limpio, con el enebro al frente y un final cítrico. Al infusionarse al vapor, los botánicos aportan aroma sin pesar en boca, por eso funciona tan bien en gin tonic.",
+    a: "Bagpiper Gin Classic es un London Dry tradicional: seco y limpio, con el enebro al frente y un final cítrico. Ideal para gin tonic.",
     pages: ["gin"],
   },
   {
     q: "¿Cómo se toma el gin Bagpiper?",
-    a: "En gin tonic: copa balón con abundante hielo, una medida de Bagpiper London Dry Gin Classic, tónica fría y piel de limón.",
+    a: "Bagpiper Gin se toma en gin tonic: copa balón con hielo, Bagpiper London Dry Gin Classic, tónica fría y piel de limón.",
     pages: ["home", "gin"],
   },
   {

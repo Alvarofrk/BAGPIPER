@@ -21,13 +21,22 @@ type Props = Omit<ImgHTMLAttributes<HTMLImageElement>, "src" | "alt"> & {
  * Google Imágenes (la misma del sitemap y del schema). `picture { display: contents }` en el CSS hace que el
  * <img> siga siendo el hijo directo del layout, así los estilos existentes no cambian.
  */
-export default function Picture({ src, alt, sizes = "100vw", width, height, ...rest }: Props) {
+export default function Picture({ src, alt, sizes = "100vw", width, height, title, ...rest }: Props) {
   const meta = images[src];
   const srcSet = webpSrcSet(src);
+  // `title` refuerza el mismo texto del alt (Google Imágenes lee el alt; el title ayuda en hover y en algunos crawlers).
   return (
     <picture>
       {srcSet && <source type="image/webp" srcSet={srcSet} sizes={sizes} />}
-      <img src={src} alt={alt} width={width ?? meta?.w} height={height ?? meta?.h} decoding="async" {...rest} />
+      <img
+        src={src}
+        alt={alt}
+        title={title ?? (alt || undefined)}
+        width={width ?? meta?.w}
+        height={height ?? meta?.h}
+        decoding="async"
+        {...rest}
+      />
     </picture>
   );
 }

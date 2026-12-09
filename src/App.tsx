@@ -67,9 +67,9 @@ const PRESENTATION_ACCENTS: Record<HerbalPresentation["id"], string> = {
 };
 
 const moodSlides = [
-  { src: GIN.classicBar, label: "London Dry · Classic" },
-  { src: HERBAL_RITUAL_IMG, label: "Herbal Liqueur" },
-  { src: GIN.classicLemon, label: "Classic · Gin Tonic" },
+  { src: GIN.classicBar, label: "London Dry · Classic", alt: "Bagpiper Gin — London Dry Gin Classic en bar" },
+  { src: HERBAL_RITUAL_IMG, label: "Herbal Liqueur", alt: "Bagpiper Herbal Orange — trago corto con naranja" },
+  { src: GIN.classicLemon, label: "Classic · Gin Tonic", alt: "Bagpiper Gin tonic — London Dry Gin Classic con limón" },
 ];
 
 type FilmItem = { src: string; label: string; alt: string };
@@ -77,28 +77,28 @@ type FilmItem = { src: string; label: string; alt: string };
 // Cinta de galería: dos filas que corren en sentido contrario, alternando herbal y gin.
 const filmRows: FilmItem[][] = [
   [
-    { src: NIGHTCLUB_IMG, label: "Herbal · Night Sessions", alt: "Bagpiper Herbal Liqueur presentación Dark Green sobre barra de discoteca con luces violetas" },
-    { src: GIN.classicBar, label: "Classic Gin · Bar", alt: "Bagpiper London Dry Gin Classic con copa de gin tonic en un bar" },
-    { src: HERBAL_PARTY_IMG, label: "Herbal · Dance Floor", alt: "Bagpiper Herbal Liqueur y trago con naranja en una fiesta" },
-    { src: GIN.classicLondonDry, label: "Classic · London Dry", alt: "Botella de Bagpiper London Dry Gin Classic junto a una copa balón sobre mármol" },
-    { src: HERBAL_LASERS_IMG, label: "Herbal · Lasers", alt: "Botella de Bagpiper Herbal Liqueur bajo luces láser violetas" },
-    { src: GIN.classicTonic, label: "Classic · Gin Tonic", alt: "Bagpiper London Dry Gin Classic y copa balón con hielo" },
+    { src: NIGHTCLUB_IMG, label: "Herbal · Night Sessions", alt: "Bagpiper Herbal — Dark Green sobre barra de discoteca" },
+    { src: GIN.classicBar, label: "Classic Gin · Bar", alt: "Bagpiper Gin — London Dry Gin Classic con gin tonic en bar" },
+    { src: HERBAL_PARTY_IMG, label: "Herbal · Dance Floor", alt: "Bagpiper Herbal Liqueur — fiesta con trago de naranja" },
+    { src: GIN.classicLondonDry, label: "Classic · London Dry", alt: "Bagpiper Gin Classic — botella London Dry Gin 750 ml" },
+    { src: HERBAL_LASERS_IMG, label: "Herbal · Lasers", alt: "Bagpiper Herbal Liqueur bajo luces láser" },
+    { src: GIN.classicTonic, label: "Classic · Gin Tonic", alt: "Bagpiper Gin tonic — London Dry Gin Classic con hielo" },
   ],
   [
-    { src: HERBAL_TONIC_IMG, label: "Herbal · Dark Piper Tonic", alt: "Bagpiper Herbal Liqueur con tónica, limón y romero sobre una barra nocturna" },
-    { src: CLUB_IMG, label: "Herbal · Party", alt: "Botella de Bagpiper Herbal Liqueur en la barra de una fiesta" },
-    { src: GIN.classicLemon, label: "Classic · Lemon", alt: "Gin tonic de Bagpiper London Dry Gin Classic con piel de limón en copa balón" },
-    { src: HERBAL_BAR_IMG, label: "Herbal · Bar", alt: "Bagpiper Herbal Liqueur sobre la barra de una discoteca" },
-    { src: HERBAL_VERTICAL_IMG, label: "Herbal · Dark Green", alt: "Bagpiper Herbal Liqueur, presentación Dark Green, en una barra con luces de neón" },
-    { src: HERBAL_RITUAL_IMG, label: "Herbal · Orange", alt: "Bagpiper Herbal Liqueur con trago corto de naranja" },
+    { src: HERBAL_TONIC_IMG, label: "Herbal · Dark Piper Tonic", alt: "Bagpiper Herbal — Dark Piper Tonic con limón y romero" },
+    { src: CLUB_IMG, label: "Herbal · Party", alt: "Bagpiper Herbal — botella en barra de fiesta" },
+    { src: GIN.classicLemon, label: "Classic · Lemon", alt: "Bagpiper Gin tonic con piel de limón en copa balón" },
+    { src: HERBAL_BAR_IMG, label: "Herbal · Bar", alt: "Bagpiper Herbal Liqueur sobre barra de discoteca" },
+    { src: HERBAL_VERTICAL_IMG, label: "Herbal · Dark Green", alt: "Bagpiper Herbal Dark Green — botella verde 750 ml" },
+    { src: HERBAL_RITUAL_IMG, label: "Herbal · Orange", alt: "Bagpiper Herbal Orange — trago corto con naranja" },
   ],
 ];
 
 const ginFilmRow: FilmItem[] = [
-  { src: GIN.classicBar, label: "Classic · Bar", alt: "Bagpiper London Dry Gin Classic con gin tonic en un bar" },
-  { src: GIN.classicLondonDry, label: "Classic · London Dry", alt: "Bagpiper London Dry Gin Classic, botella transparente con copa balón sobre mármol" },
-  { src: GIN.classicTonic, label: "Classic · Gin Tonic", alt: "Bagpiper Classic gin con copa balón y hielo" },
-  { src: GIN.classicLemon, label: "Classic · Lemon", alt: "Gin tonic Bagpiper Classic con piel de limón" },
+  { src: GIN.classicBar, label: "Classic · Bar", alt: "Bagpiper Gin — London Dry Gin Classic con gin tonic en bar" },
+  { src: GIN.classicLondonDry, label: "Classic · London Dry", alt: "Bagpiper Gin Classic — botella London Dry Gin 750 ml" },
+  { src: GIN.classicTonic, label: "Classic · Gin Tonic", alt: "Bagpiper Gin tonic — Classic con copa balón e hielo" },
+  { src: GIN.classicLemon, label: "Classic · Lemon", alt: "Bagpiper Gin tonic con limón — London Dry Gin Classic" },
 ];
 
 const accentStyle = (id: string) => ({ "--expr": EXPRESSION_ACCENTS[id] }) as CSSProperties;
@@ -136,7 +136,7 @@ function ParallaxImg({ src, alt, className }: { src: string; alt: string; classN
     <div ref={ref} className={`parallax ${className ?? ""}`}>
       <picture>
         {srcSet && <source type="image/webp" srcSet={srcSet} sizes={SIZES.half} />}
-        <motion.img src={src} alt={alt} width={size?.w} height={size?.h} style={{ y }} loading="lazy" decoding="async" />
+        <motion.img src={src} alt={alt} title={alt || undefined} width={size?.w} height={size?.h} style={{ y }} loading="lazy" decoding="async" />
       </picture>
     </div>
   );
@@ -477,7 +477,7 @@ function App({ page, cocktailId }: { page: Page; cocktailId?: string }) {
       <section className="section crosslink" aria-label="Descubre Bagpiper London Dry Gin">
         <div className="container">
           <a href="/gin" className="split-panel split-panel--gin crosslink-panel" style={accentStyle("classic")}>
-            <ParallaxImg src={GIN.classicTonic} alt="Bagpiper London Dry Gin Classic con copa balón de gin tonic sobre una barra de madera" />
+            <ParallaxImg src={GIN.classicTonic} alt="Bagpiper Gin — London Dry Gin Classic con gin tonic en barra" />
             <span className="split-panel-shade" aria-hidden="true" />
             <span className="split-panel-content">
               <span className="split-panel-tag">Descubre también · Expresión Gin</span>
@@ -492,7 +492,7 @@ function App({ page, cocktailId }: { page: Page; cocktailId?: string }) {
       <section className="section crosslink" aria-label="Descubre Bagpiper Herbal Liqueur">
         <div className="container">
           <a href="/herbal" className="split-panel crosslink-panel" style={accentStyle("herbal")}>
-            <ParallaxImg src={NIGHTCLUB_IMG} alt="Bagpiper Herbal Liqueur en la barra de una discoteca" />
+            <ParallaxImg src={NIGHTCLUB_IMG} alt="Bagpiper Herbal — Dark Green en barra de discoteca" />
             <span className="split-panel-shade" aria-hidden="true" />
             <span className="split-panel-content">
               <span className="split-panel-tag">Descubre también · Expresión Herbal</span>
@@ -529,7 +529,7 @@ function App({ page, cocktailId }: { page: Page; cocktailId?: string }) {
       </motion.div>
       <div className="split-band-panels">
         <a href="/herbal" className="split-panel" style={accentStyle("herbal")}>
-          <ParallaxImg src={NIGHTCLUB_IMG} alt="Bagpiper Herbal Liqueur en la barra de una discoteca" />
+          <ParallaxImg src={NIGHTCLUB_IMG} alt="Bagpiper Herbal — Dark Green en barra de discoteca" />
           <span className="split-panel-shade" aria-hidden="true" />
           <span className="split-panel-content">
             <span className="split-panel-tag">Expresión Herbal · 35% Vol.</span>
@@ -538,7 +538,7 @@ function App({ page, cocktailId }: { page: Page; cocktailId?: string }) {
           </span>
         </a>
         <a href="/gin" className="split-panel split-panel--gin" style={accentStyle("classic")}>
-          <ParallaxImg src={GIN.classicTonic} alt="Bagpiper London Dry Gin Classic con copa balón de gin tonic sobre una barra de madera" />
+          <ParallaxImg src={GIN.classicTonic} alt="Bagpiper Gin — London Dry Gin Classic con gin tonic en barra" />
           <span className="split-panel-shade" aria-hidden="true" />
           <span className="split-panel-content">
             <span className="split-panel-tag">Expresión Gin · 40% Vol.</span>
@@ -750,7 +750,7 @@ function App({ page, cocktailId }: { page: Page; cocktailId?: string }) {
 
         <div className="split-band-panels">
           <a href="/herbal" className="split-panel" style={accentStyle("herbal")}>
-            <ParallaxImg src={NIGHTCLUB_IMG} alt="Bagpiper Herbal Liqueur, presentación Dark Green, en la barra de una discoteca" />
+            <ParallaxImg src={NIGHTCLUB_IMG} alt="Bagpiper Herbal Dark Green — barra de discoteca" />
             <span className="split-panel-shade" aria-hidden="true" />
             <span className="split-panel-content">
               <span className="split-panel-tag">01 · Expresión Herbal</span>
@@ -761,7 +761,7 @@ function App({ page, cocktailId }: { page: Page; cocktailId?: string }) {
             </span>
           </a>
           <a href="/gin" className="split-panel split-panel--gin" style={accentStyle("classic")}>
-            <ParallaxImg src={GIN.classicLemon} alt="Bagpiper London Dry Gin Classic con gin tonic y piel de limón en copa balón" />
+            <ParallaxImg src={GIN.classicLemon} alt="Bagpiper Gin tonic — London Dry Gin Classic con limón" />
             <span className="split-panel-shade" aria-hidden="true" />
             <span className="split-panel-content">
               <span className="split-panel-tag">02 · Expresión Gin</span>
@@ -781,9 +781,9 @@ function App({ page, cocktailId }: { page: Page; cocktailId?: string }) {
         <div className="container">
           <div className="gin-layout feature-layout--reverse">
             <motion.div variants={fadeUp} className="gin-mosaic">
-              <Picture src={HERBAL_VERTICAL_IMG} alt="Bagpiper Herbal Liqueur, presentación Dark Green en botella verde oscuro, sobre barra nocturna" width={900} height={1200} loading="lazy" />
-              <Picture src={HERBAL_LASERS_IMG} alt="Botella de Bagpiper Herbal Liqueur bajo luces láser en una discoteca" width={1280} height={720} loading="lazy" />
-              <Picture src={CLUB_IMG} alt="Bagpiper Herbal Liqueur en la barra de una fiesta" width={1280} height={720} loading="lazy" />
+              <Picture src={HERBAL_VERTICAL_IMG} alt="Bagpiper Herbal Dark Green — botella verde oscuro 750 ml sobre barra" width={900} height={1200} loading="lazy" />
+              <Picture src={HERBAL_LASERS_IMG} alt="Bagpiper Herbal — botella bajo luces láser en discoteca" width={1280} height={720} loading="lazy" />
+              <Picture src={CLUB_IMG} alt="Bagpiper Herbal — botella en barra de fiesta" width={1280} height={720} loading="lazy" />
             </motion.div>
 
             <div className="gin-content">
@@ -842,9 +842,9 @@ function App({ page, cocktailId }: { page: Page; cocktailId?: string }) {
         <div className="container">
           <div className="gin-layout">
             <motion.div variants={fadeUp} className="gin-mosaic">
-              <Picture src={GIN.classicBar} alt="Bagpiper London Dry Gin Classic con copa de gin tonic en un bar nocturno" width={718} height={1086} loading="lazy" />
-              <Picture src={GIN.classicTonic} alt="Bagpiper London Dry Gin Classic y copa balón con hielo" width={1023} height={701} loading="lazy" />
-              <Picture src={GIN.classicLemon} alt="Gin tonic con Bagpiper London Dry Gin Classic y piel de limón en copa balón" width={1023} height={828} loading="lazy" />
+              <Picture src={GIN.classicBar} alt="Bagpiper Gin — London Dry Gin Classic con gin tonic en bar" width={718} height={1086} loading="lazy" />
+              <Picture src={GIN.classicTonic} alt="Bagpiper Gin Classic — botella y gin tonic con hielo" width={1023} height={701} loading="lazy" />
+              <Picture src={GIN.classicLemon} alt="Bagpiper Gin tonic — London Dry Gin Classic con limón" width={1023} height={828} loading="lazy" />
             </motion.div>
 
             <div className="gin-content">
@@ -972,7 +972,7 @@ function App({ page, cocktailId }: { page: Page; cocktailId?: string }) {
             </motion.div>
 
             <motion.div variants={fadeUp} className="heritage-img-wrapper">
-              <Picture src={HERBAL_PARTY_IMG} alt="Bagpiper Herbal Liqueur presentación Dark Green junto a un trago con naranja en una fiesta" width={540} height={720} loading="lazy" />
+              <Picture src={HERBAL_PARTY_IMG} alt="Bagpiper Herbal Dark Green — fiesta con trago de naranja" width={540} height={720} loading="lazy" />
             </motion.div>
 
             <motion.div variants={fadeUp} className="timeline">
@@ -1195,9 +1195,9 @@ function App({ page, cocktailId }: { page: Page; cocktailId?: string }) {
         <div className="container">
           <div className="gin-layout feature-layout--reverse">
             <motion.div variants={fadeUp} className="gin-mosaic">
-              <Picture src={HERBAL_VERTICAL_IMG} alt="Bagpiper Herbal Liqueur, botella verde oscuro, sobre barra nocturna" width={900} height={1200} loading="lazy" />
-              <Picture src={HERBAL_PARTY_IMG} alt="Bagpiper Herbal Liqueur y un trago con naranja en una fiesta" width={540} height={720} loading="lazy" />
-              <Picture src={HERBAL_LASERS_IMG} alt="Botella de Bagpiper Herbal Liqueur bajo luces láser" width={1280} height={720} loading="lazy" />
+              <Picture src={HERBAL_VERTICAL_IMG} alt="Bagpiper Herbal Dark Green — botella verde sobre barra nocturna" width={900} height={1200} loading="lazy" />
+              <Picture src={HERBAL_PARTY_IMG} alt="Bagpiper Herbal Liqueur — fiesta con trago de naranja" width={540} height={720} loading="lazy" />
+              <Picture src={HERBAL_LASERS_IMG} alt="Bagpiper Herbal — botella bajo luces láser" width={1280} height={720} loading="lazy" />
             </motion.div>
             <div className="gin-content">
               <motion.div variants={fadeUp} className="section-header gin-header">
@@ -1276,7 +1276,7 @@ function App({ page, cocktailId }: { page: Page; cocktailId?: string }) {
           <div className="product-hero-visual product-hero-visual--duo hero-reveal" style={revealDelay(2)}>
             <Picture
               src={GIN.classicLondonDry}
-              alt="Bagpiper London Dry Gin Classic, botella transparente con copa balón de gin tonic sobre mármol"
+              alt="Bagpiper Gin — Bagpiper London Dry Gin Classic 750 ml con gin tonic"
               width={654}
               height={1086}
               sizes={HERO_IMAGE_SIZES.gin}
@@ -1284,7 +1284,7 @@ function App({ page, cocktailId }: { page: Page; cocktailId?: string }) {
             />
             <Picture
               src={GIN.classicBar}
-              alt="Bagpiper London Dry Gin Classic con gin tonic en la barra de un bar nocturno"
+              alt="Bagpiper Gin Classic — gin tonic en barra de bar nocturno"
               width={718}
               height={1086}
               sizes={HERO_IMAGE_SIZES.gin}
@@ -1299,7 +1299,7 @@ function App({ page, cocktailId }: { page: Page; cocktailId?: string }) {
             <div className="spotlight-media spotlight-media--photo">
               <Picture
                 src={GIN.classicTonic}
-                alt="Botella de Bagpiper London Dry Gin Classic 750 ml junto a una copa balón con hielo sobre una barra de madera"
+                alt="Bagpiper Gin — London Dry Gin Classic 750 ml con copa balón e hielo"
                 loading="lazy"
                 sizes={SIZES.spotlight}
               />
@@ -1668,7 +1668,7 @@ function App({ page, cocktailId }: { page: Page; cocktailId?: string }) {
               <motion.div variants={fadeUp} className="contact-panel">
                 <Picture
                   src={HERBAL_BAR_IMG}
-                  alt="Bagpiper Herbal Liqueur sobre la barra de una fiesta con luces violetas"
+                  alt="Bagpiper Herbal Liqueur — barra de fiesta con luces violetas"
                   className="contact-panel-bg"
                   width={1280}
                   height={720}
