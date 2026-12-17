@@ -2421,6 +2421,26 @@ a.cocktail-media {
   mix-blend-mode: multiply;
 }
 
+/* Packshots Amber (blanco + estudio) bajo el grid de presentaciones en /herbal. */
+.herbal-amber-duo.product-hero-visual {
+  margin-top: 2rem;
+  max-width: 720px;
+  margin-inline: auto;
+  aspect-ratio: auto;
+  overflow: visible;
+  background: radial-gradient(ellipse at 50% 45%, #ffffff 0%, #f3ead8 68%, #dccaa8 100%);
+  padding: 1rem;
+}
+
+.herbal-amber-duo img {
+  object-fit: contain !important;
+  aspect-ratio: 3 / 4;
+  background: transparent;
+  mix-blend-mode: multiply;
+  filter: brightness(1.05);
+  transform: none !important;
+}
+
 .presentation-body {
   flex: 1;
   display: flex;

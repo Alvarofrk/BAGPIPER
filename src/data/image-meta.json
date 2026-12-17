@@ -62,6 +62,26 @@
         }
       ]
     },
+    "/images/bagpiper-herbal-amber-studio.jpg": {
+      "w": 683,
+      "h": 1024,
+      "webp": [
+        {
+          "src": "/images/bagpiper-herbal-amber-studio.webp",
+          "w": 683
+        }
+      ]
+    },
+    "/images/bagpiper-herbal-amber.jpg": {
+      "w": 690,
+      "h": 1024,
+      "webp": [
+        {
+          "src": "/images/bagpiper-herbal-amber.webp",
+          "w": 690
+        }
+      ]
+    },
     "/images/bagpiper-herbal-bar.jpg": {
       "w": 1280,
       "h": 720,
@@ -87,20 +107,6 @@
         {
           "src": "/images/bagpiper-herbal-lasers.webp",
           "w": 1280
-        }
-      ]
-    },
-    "/images/bagpiper-herbal-amber.jpg": {
-      "w": 1024,
-      "h": 1536,
-      "webp": [
-        {
-          "src": "/images/bagpiper-herbal-amber-640.webp",
-          "w": 640
-        },
-        {
-          "src": "/images/bagpiper-herbal-amber.webp",
-          "w": 1024
         }
       ]
     },

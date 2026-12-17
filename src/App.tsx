@@ -11,6 +11,7 @@ import {
   herbalPresentations,
   herbalProfile,
   HERO_REEL,
+  HERBAL_AMBER_STUDIO,
   cocktails,
   marqueeItems,
   navLinks,
@@ -91,6 +92,16 @@ const filmRows: FilmItem[][] = [
     { src: HERBAL_BAR_IMG, label: "Herbal · Bar", alt: "Bagpiper Herbal Liqueur sobre barra de discoteca" },
     { src: HERBAL_VERTICAL_IMG, label: "Herbal · Dark Green", alt: "Bagpiper Herbal Dark Green — botella verde 750 ml" },
     { src: HERBAL_RITUAL_IMG, label: "Herbal · Orange", alt: "Bagpiper Herbal Orange — trago corto con naranja" },
+    {
+      src: HERBAL_AMBER_STUDIO.src,
+      label: "Herbal · Amber Studio",
+      alt: HERBAL_AMBER_STUDIO.alt,
+    },
+    {
+      src: herbalPresentations[1].image,
+      label: "Herbal · Amber",
+      alt: herbalPresentations[1].imageAlt,
+    },
   ],
 ];
 
@@ -696,7 +707,7 @@ function App({ page, cocktailId }: { page: Page; cocktailId?: string }) {
                 loading="lazy"
                 sizes={SIZES.spotlight}
               />
-              <span className="spotlight-badge">Nuevo</span>
+              <span className="spotlight-badge">Nuevo · Amber</span>
             </div>
             <div className="spotlight-copy">
               <span className="section-eyebrow">Nueva presentación · Herbal Liqueur</span>
@@ -1174,6 +1185,25 @@ function App({ page, cocktailId }: { page: Page; cocktailId?: string }) {
               </motion.article>
             ))}
           </div>
+          {/* Segunda packshot Amber (estudio): URL propia indexable para Google Imágenes. */}
+          <motion.div variants={fadeUp} className="product-hero-visual product-hero-visual--duo herbal-amber-duo">
+            <Picture
+              src={herbalPresentations[1].image}
+              alt={herbalPresentations[1].imageAlt}
+              width={herbalPresentations[1].imageWidth}
+              height={herbalPresentations[1].imageHeight}
+              loading="lazy"
+              sizes={SIZES.presentation}
+            />
+            <Picture
+              src={HERBAL_AMBER_STUDIO.src}
+              alt={HERBAL_AMBER_STUDIO.alt}
+              width={HERBAL_AMBER_STUDIO.width}
+              height={HERBAL_AMBER_STUDIO.height}
+              loading="lazy"
+              sizes={SIZES.presentation}
+            />
+          </motion.div>
         </div>
       </motion.section>
 

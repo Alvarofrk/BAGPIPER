@@ -1,6 +1,16 @@
 // Metadatos y datos estructurados por página. Se generan en el prerender a partir de content.ts,
 // así el JSON-LD siempre describe exactamente lo que la página muestra.
-import { BRAND_STATEMENT, HERO_REEL, cocktails, expressions, faqs, herbalPresentations, type Cocktail, type Page } from "./data/content";
+import {
+  BRAND_STATEMENT,
+  HERO_REEL,
+  HERBAL_AMBER_STUDIO,
+  cocktails,
+  expressions,
+  faqs,
+  herbalPresentations,
+  type Cocktail,
+  type Page,
+} from "./data/content";
 import { HERO_IMAGE_SIZES } from "./data/lcp";
 import imageMeta from "./data/image-meta.json";
 
@@ -8,7 +18,7 @@ import imageMeta from "./data/image-meta.json";
 export const SITE = "https://www.bagpiper.site";
 
 /** Fecha de la última actualización real del contenido (lastmod del sitemap). Actualizar al cambiar textos o fotos. */
-export const CONTENT_UPDATED = "2026-12-09";
+export const CONTENT_UPDATED = "2026-12-15";
 
 type ImageVariants = { w: number; h: number; webp: { src: string; w: number }[] };
 const IMAGES = imageMeta.images as Record<string, ImageVariants>;
@@ -48,7 +58,7 @@ const STATIC_PAGES: Record<Exclude<Page, "cocktail">, PageMeta> = {
       "Bagpiper Herbal Liqueur: licor herbal oficial de Bagpiper. Hierbas, raíces y especias. 35% vol., 750 ml, Dark Green y Amber. Serve cold. Lamoille, Nevada.",
     ogTitle: "Bagpiper Herbal Liqueur — Licor herbal oficial",
     ogImage: OG("/images/bagpiper-herbal-og.jpg"),
-    ogImageAlt: "Bagpiper Herbal — botella Bagpiper Herbal Liqueur Dark Green 750 ml",
+    ogImageAlt: "Bagpiper Herbal Liqueur Amber — botella oficial Bagpiper Herbal 750 ml Serve Cold",
     trail: [{ name: "Bagpiper Herbal Liqueur", path: "/herbal" }],
     // Misma imagen que el hero de /herbal (presentación por defecto).
     preload: { src: herbalPresentations[0].image, sizes: HERO_IMAGE_SIZES.herbal },
@@ -197,6 +207,7 @@ const pageImageSeed = (page: Page, cocktailId?: string): string[] => {
       "/images/bagpiper-og.jpg",
       "/images/bagpiper-herbal-packshot.jpg",
       "/images/bagpiper-herbal-amber.jpg",
+      HERBAL_AMBER_STUDIO.src,
       "/images/bagpiper-herbal-og.jpg",
       "/images/bagpiper-gin-classic-london-dry.jpg",
       "/images/bagpiper-gin-classic-og.jpg",
@@ -212,6 +223,7 @@ const pageImageSeed = (page: Page, cocktailId?: string): string[] => {
     return [
       "/images/bagpiper-herbal-og.jpg",
       ...herbalPresentations.map((p) => p.image),
+      HERBAL_AMBER_STUDIO.src,
       "/images/bagpiper-herbal-vertical.jpg",
       "/images/bagpiper-herbal-party.jpg",
       "/images/bagpiper-herbal-lasers.jpg",
@@ -239,7 +251,8 @@ const pageImageSeed = (page: Page, cocktailId?: string): string[] => {
 
 const PAGE_KEYWORDS: Record<Exclude<Page, "cocktail">, string> = {
   home: "Bagpiper, Bagpiper Herbal, Bagpiper Gin, Bagpiper Herbal Liqueur, Bagpiper London Dry Gin, Bagpiper Gin Classic, licor herbal, gin tonic, sitio oficial",
-  herbal: "Bagpiper Herbal, Bagpiper Herbal Liqueur, licor herbal Bagpiper, Bagpiper Dark Green, Bagpiper Amber, serve cold, trago herbal",
+  herbal:
+    "Bagpiper Herbal, Bagpiper Herbal Liqueur, Bagpiper Amber, Bagpiper Dark Green, licor herbal Bagpiper, botella Bagpiper Herbal, serve cold, original recipe, 35% vol",
   gin: "Bagpiper Gin, Bagpiper London Dry Gin, Bagpiper Gin Classic, London Dry Gin Classic, gin tonic Bagpiper, vapour infused",
   cocteles: "cócteles Bagpiper, Bagpiper Herbal Orange, Dark Piper Tonic, Piper Classic Tonic, gin tonic Bagpiper, recetas Bagpiper",
 };
@@ -257,10 +270,15 @@ const expressionThing = (id: string) => {
     "@id": `${url}#${e.id}`,
     name: EXPRESSION_NAMES[e.id],
     description: e.description,
-    // El Herbal se publica con sus dos presentaciones (Dark Green · Amber).
+    // Herbal: Dark Green + Amber (blanco y estudio gris). Gin: packshot + galería.
     image:
       e.id === "herbal"
-        ? herbalPresentations.map((p) => imageObject(p.image, p.imageAlt))
+        ? [
+            ...herbalPresentations.map((p) => imageObject(p.image, p.imageAlt)),
+            ...(e.gallery ?? [])
+              .filter((g) => !herbalPresentations.some((p) => p.image === g.src))
+              .map((g) => imageObject(g.src, g.alt)),
+          ]
         : [imageObject(e.image, e.imageAlt), ...(e.gallery ?? []).map((g) => imageObject(g.src, g.alt))],
     url,
     brand: { "@id": BRAND_ID },
@@ -367,9 +385,14 @@ export function buildJsonLd(page: Page, cocktailId?: string) {
         associatedMedia: [
           imageObject(herbalPresentations[0].image, herbalPresentations[0].imageAlt, `${SITE}/#img-herbal-dark-green`),
           imageObject(herbalPresentations[1].image, herbalPresentations[1].imageAlt, `${SITE}/#img-herbal-amber`),
+          imageObject(HERBAL_AMBER_STUDIO.src, HERBAL_AMBER_STUDIO.alt, `${SITE}/#img-herbal-amber-studio`),
           imageObject(gin.image, gin.imageAlt, `${SITE}/#img-gin-classic`),
           ...(gin.gallery ?? []).map((g, i) => imageObject(g.src, g.alt, `${SITE}/#img-gin-gallery-${i}`)),
-          imageObject("/images/bagpiper-herbal-og.jpg", "Bagpiper Herbal Liqueur — foto oficial Open Graph", `${SITE}/#img-herbal-og`),
+          imageObject(
+            "/images/bagpiper-herbal-og.jpg",
+            "Bagpiper Herbal Liqueur Amber — foto oficial Open Graph",
+            `${SITE}/#img-herbal-og`
+          ),
           imageObject("/images/bagpiper-gin-classic-og.jpg", "Bagpiper Gin Classic — foto oficial Open Graph", `${SITE}/#img-gin-og`),
         ],
       },
@@ -381,7 +404,7 @@ export function buildJsonLd(page: Page, cocktailId?: string) {
           "Reel oficial de Bagpiper: Bagpiper Herbal Liqueur y Bagpiper Gin London Dry Classic. Lamoille, Nevada.",
         thumbnailUrl: abs(HERO_REEL.poster),
         contentUrl: abs(HERO_REEL.src),
-        uploadDate: "2026-12-09",
+        uploadDate: "2026-12-15",
         duration: `PT${HERO_REEL.seconds}S`,
         publisher: { "@id": ORG_ID },
       }
@@ -392,7 +415,12 @@ export function buildJsonLd(page: Page, cocktailId?: string) {
       page === "herbal"
         ? [
             ...herbalPresentations.map((p, i) => imageObject(p.image, p.imageAlt, `${url}#img-pack-${i}`)),
-            imageObject("/images/bagpiper-herbal-og.jpg", "Bagpiper Herbal — foto oficial Bagpiper Herbal Liqueur", `${url}#img-og`),
+            imageObject(HERBAL_AMBER_STUDIO.src, HERBAL_AMBER_STUDIO.alt, `${url}#img-amber-studio`),
+            imageObject(
+              "/images/bagpiper-herbal-og.jpg",
+              "Bagpiper Herbal Liqueur Amber — foto oficial Bagpiper Herbal",
+              `${url}#img-og`
+            ),
             imageObject("/images/bagpiper-herbal-vertical.jpg", "Bagpiper Herbal Dark Green — botella verde 750 ml", `${url}#img-vertical`),
             imageObject("/images/bagpiper-herbal-party.jpg", "Bagpiper Herbal Liqueur — fiesta con trago de naranja", `${url}#img-party`),
             imageObject("/images/bagpiper-herbal-lasers.jpg", "Bagpiper Herbal — botella bajo luces láser", `${url}#img-lasers`),

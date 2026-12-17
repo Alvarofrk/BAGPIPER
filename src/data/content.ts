@@ -147,12 +147,22 @@ export const herbalPresentations: HerbalPresentation[] = [
     look: "Vidrio transparente y corcho",
     description:
       "Vidrio transparente que deja ver el color oscuro del licor, tapón de corcho natural y la misma etiqueta vintage de Smith & Johnson Master Liquormakers.",
+    // Packshot estudio fondo blanco — URL canónica para Google Imágenes (Bagpiper Herbal Amber).
     image: "/images/bagpiper-herbal-amber.jpg",
-    imageAlt: "Bagpiper Herbal — Bagpiper Herbal Liqueur Amber, botella transparente 750 ml, licor herbal 35% vol.",
-    imageWidth: 1024,
-    imageHeight: 1536,
+    imageAlt:
+      "Bagpiper Herbal Amber — Bagpiper Herbal Liqueur, botella transparente 750 ml, licor herbal 35% vol., Serve Cold",
+    imageWidth: 690,
+    imageHeight: 1024,
   },
 ];
+
+/** Packshot Amber fondo estudio (gris): segunda URL indexable para Bagpiper Herbal. */
+export const HERBAL_AMBER_STUDIO = {
+  src: "/images/bagpiper-herbal-amber-studio.jpg",
+  alt: "Bagpiper Herbal Liqueur Amber — packshot estudio, botella de licor herbal Bagpiper 750 ml 35% vol.",
+  width: 683,
+  height: 1024,
+} as const;
 
 export type Expression = {
   id: string;
@@ -197,6 +207,16 @@ export const expressions: Expression[] = [
     imageWidth: herbalPresentations[0].imageWidth,
     imageHeight: herbalPresentations[0].imageHeight,
     studio: true,
+    gallery: [
+      {
+        src: herbalPresentations[1].image,
+        alt: herbalPresentations[1].imageAlt,
+      },
+      {
+        src: HERBAL_AMBER_STUDIO.src,
+        alt: HERBAL_AMBER_STUDIO.alt,
+      },
+    ],
   },
   {
     id: "classic",
